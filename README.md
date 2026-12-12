@@ -1,6 +1,6 @@
 # Secretaria – EE Princesa Isabel
 
-App da secretaria escolar, em duas áreas. **Vida funcional:** **Guias de Ocorrência** mensais (modelo da SRE), **Certidão de Contagem de Tempo** (modelo SEE/MG), **Ficha Funcional**, cadastro de servidores e pasta de documentos emitidos. **Vida escolar:** controle de documentos pendentes dos estudantes e cartas de cobrança.
+App da secretaria escolar, em duas áreas. **Vida funcional:** **Guias de Ocorrência** mensais (modelo da SRE), **Certidão de Contagem de Tempo** (modelo SEE/MG), **Ficha Funcional**, cadastro de servidores e pasta de documentos emitidos. **Vida escolar:** controle de documentos pendentes dos estudantes e cartas de cobrança. **Para todos:** agenda (com importação do calendário em PDF), horários dos professores e anotações com arquivo. Os arquivos em `dados/` (agenda, horários e usuários) são publicados para todos os aparelhos.
 
 **Abrir o app:** https://reinaldomartinssouza-spec.github.io/secretaria-app/
 

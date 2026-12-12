@@ -132,6 +132,59 @@
   body.bloqueado aside.side,body.bloqueado main{visibility:hidden}
   .usuario-chip{font-size:12.5px;color:#d5e3f1;padding:2px 4px 6px;line-height:1.35}
   .usuario-chip b{color:#fff;display:block;font-size:13.5px}
+  /* ====== login por nome, início, agenda, horários, notas ====== */
+  #telaLogin .cx{max-width:460px}
+  #telaLogin .pergunta{font-weight:600;color:#16385c;margin:0 0 10px;text-align:center}
+  .lista-pessoas{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;max-height:52vh;overflow:auto;padding:2px}
+  .pessoa{display:flex;gap:9px;align-items:center;text-align:left;background:#f4f7fb;border:1px solid #dfe5ec;border-radius:12px;padding:9px 10px;cursor:pointer;width:auto!important;margin:0!important;font-size:14px!important}
+  .pessoa:hover{border-color:#1d6fd1;background:#eaf2fb}
+  .pessoa .av,.quem .av{width:34px;height:34px;border-radius:50%;background:#1d6fd1;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+  .pessoa b{display:block;color:#16385c}.pessoa small{display:block;color:#5b6876;font-size:11px;line-height:1.2}
+  .quem{display:flex;gap:10px;align-items:center;justify-content:center;margin:0 0 14px;font-size:18px;color:#16385c}
+  .quem .av{width:44px;height:44px;font-size:19px}
+  #telaLogin button.link,button.link{background:none;border:0;color:#1d6fd1;font-size:13.5px;padding:8px;margin-top:8px;width:100%}
+  .bv-card{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#16385c,#1d6fd1);color:#fff;border-radius:14px;padding:18px 22px;margin-bottom:16px}
+  .bv-card b{display:block;font-size:19px}.bv-card span{opacity:.85;font-size:14px}.bv-card .bv-emoji{font-size:38px}
+  .dois{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:900px){.dois{grid-template-columns:1fr}}
+  .ev{display:flex;gap:12px;align-items:center;border:1px solid var(--bd);border-left:5px solid #1d6fd1;border-radius:10px;padding:8px 12px;margin-bottom:7px;background:#fff}
+  .ev .evd{min-width:86px}.ev .evd b{display:block;color:#16385c;font-size:13.5px}.ev .evd small{color:#5b6876;font-size:12px}
+  .ev .evt{flex:1;font-size:14px}.ev .evt small{display:block;color:#5b6876;font-size:12.5px}
+  .vazio{color:#5b6876;font-size:13.5px}
+  .agora-cab{font-size:14px;margin-bottom:8px;color:#16385c;font-weight:600}
+  .prof-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+  .prof{border:1px solid var(--bd);border-radius:10px;padding:7px 10px;background:#fbfcfe}
+  .prof b{display:block;font-size:13.5px;color:#16385c}.prof span{font-size:12.5px;color:#5b6876}
+  .seg{display:flex;background:#eef2f6;border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+  .seg button{border:0;background:transparent;padding:7px 12px;font-size:13.5px}
+  .seg button.on{background:#fff;color:#16385c;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  table.hor td,table.hor th{text-align:center;border:1px solid #eef1f4;min-width:96px}
+  table.hor td:first-child{min-width:70px}
+  .link-prof{background:none;border:0;padding:0;color:#1d6fd1;font-weight:600;font-size:13px;cursor:pointer}
+  .ag-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+  @media (max-width:1000px){.ag-grid{grid-template-columns:1fr}}
+  .ag-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}.ag-top b{flex:1;text-align:center;font-size:17px;color:#16385c}
+  .sem,.grade-mes{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .sem span{text-align:center;font-size:12px;color:#5b6876;font-weight:600}
+  .grade-mes .dia{aspect-ratio:1/1;border:1px solid #eef1f4;border-radius:9px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px;font-size:14px}
+  .grade-mes .dia.vazio{border:0;background:transparent}
+  .grade-mes .dia.hoje{border-color:#1d6fd1;color:#1d6fd1;font-weight:700}
+  .grade-mes .dia.sel{background:#1d6fd1;color:#fff}
+  .grade-mes .dia i{display:flex;gap:2px;height:6px}.grade-mes .dia em{width:6px;height:6px;border-radius:50%}
+  .cal-lista{max-height:420px;overflow:auto;margin:10px 0}
+  .cal-row{display:grid;grid-template-columns:auto 150px 150px 1fr;gap:6px;align-items:center;margin-bottom:5px}
+  .notas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+  .nota{border:1px solid var(--bd);border-left:5px solid #1d6fd1;border-radius:12px;padding:12px;background:#fff}
+  .nota b{display:block;color:#16385c}.nota p{font-size:13px;color:#5b6876;white-space:pre-wrap;margin:6px 0;max-height:90px;overflow:hidden}.nota small{color:#8a97a6;font-size:12px}
+  .cores-nota{display:flex;gap:6px}.cores-nota button{width:22px;height:22px;border-radius:50%;border:2px solid #fff;padding:0;box-shadow:0 0 0 1px #cfd8e3}.cores-nota button.on{box-shadow:0 0 0 2px #16385c}
+  .arq{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #eef1f4;padding:7px 0}
+  .arq .ic{font-size:20px}.arq .nome-arq{flex:1;min-width:180px;border:1px solid transparent;background:transparent;font-weight:600;color:#16385c}
+  .arq .nome-arq:hover,.arq .nome-arq:focus{border-color:var(--bd);background:#fff}
+  .arq small{color:#8a97a6;font-size:12px}
+  .modal-bv{position:fixed;inset:0;z-index:90;background:rgba(10,25,45,.5);display:grid;place-items:center;padding:16px}
+  .modal-bv .cx{background:#fff;border-radius:18px;max-width:460px;padding:28px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  .modal-bv .emoji{font-size:46px}.modal-bv h2{color:#16385c;margin:6px 0 10px}.modal-bv p{color:#3b4754;line-height:1.6;font-size:15px}.modal-bv .ass{font-style:italic;color:#5b6876}
+  .modal-bv button{padding:11px 26px;font-size:15px}
   /* ====== áreas + vida escolar ====== */
   aside.side .areas{display:flex;margin:12px 12px 2px;background:rgba(255,255,255,.1);border-radius:10px;padding:3px}
   aside.side .areas button{flex:1;background:transparent;border:0;color:#cfe0f1;font-size:12.5px;padding:7px 4px;border-radius:8px;font-weight:600}
@@ -291,10 +344,15 @@
   <form class="cx" id="formLogin" autocomplete="on">
     <div class="logo">S</div>
     <h1>Secretaria</h1>
-    <p class="sub" id="loginEscola">Entre com seu MASP e senha</p>
-    <label>MASP<input id="lMasp" inputmode="numeric" autocomplete="username" required></label>
-    <label>Senha<input id="lSenha" type="password" autocomplete="current-password" required></label>
-    <button class="pri" type="submit" id="bEntrar">Entrar</button>
+    <p class="sub" id="loginEscola">Secretaria escolar</p>
+    <div id="passoNome"><p class="pergunta">Quem está entrando?</p><div id="listaLogin" class="lista-pessoas"></div><button type="button" class="link" id="bOutro">Não estou na lista</button></div>
+    <div id="passoSenha" style="display:none">
+      <div id="quemEntra" class="quem"></div>
+      <label id="lblMasp" style="display:none">MASP<input id="lMasp" inputmode="numeric" autocomplete="username"></label>
+      <label>Senha<input id="lSenha" type="password" autocomplete="current-password"></label>
+      <button class="pri" type="submit" id="bEntrar">Entrar</button>
+      <button type="button" class="link" id="bTrocarPessoa">← Trocar de usuário</button>
+    </div>
     <div class="erro" id="lErro"></div>
   </form>
 </div>
@@ -302,7 +360,11 @@
   <div class="marca"><div class="logo">S</div><div><b>Secretaria</b><span id="marcaEscola">E. E. PRINCESA ISABEL</span></div></div>
   <div class="areas" id="areas"><button data-area="funcional" class="on">Vida funcional</button><button data-area="escolar">Vida escolar</button></div>
   <nav class="tabs">
-    <button data-area="funcional" data-tab="tabInicio" class="on"><i>🏠</i><span>Início</span></button>
+    <button data-tab="tabInicio" class="on"><i>🏠</i><span>Início</span></button>
+    <button data-tab="tabAgenda"><i>📅</i><span>Agenda</span></button>
+    <button data-tab="tabHorarios"><i>🕒</i><span>Horários</span></button>
+    <button data-tab="tabNotas"><i>🗒️</i><span>Anotações</span></button>
+    <div class="nav-sep"></div>
     <button data-area="funcional" data-tab="tabGuias"><i>📝</i><span>Guias do mês</span></button>
     <button data-area="funcional" data-tab="tabContagem"><i>⏱️</i><span>Contagem de tempo</span></button>
     <button data-area="funcional" data-tab="tabFicha"><i>📇</i><span>Ficha funcional</span></button>
@@ -328,6 +390,17 @@
 <!-- ================= INÍCIO ================= -->
 <div class="tab on" id="tabInicio">
   <div class="titulo"><h1 id="saudacao">Olá!</h1><p>O que você quer fazer agora?</p></div>
+  <div class="bv-card" id="boasVindas"></div>
+  <div class="dois">
+    <section class="card" id="iEventos"></section>
+    <section class="card" id="iProfs"></section>
+  </div>
+  <div id="inicioEsc" style="display:none"><div class="tiles">
+    <button class="tile" data-go="tabDocs"><i>📄</i><b>Documentos pendentes</b><span id="tileDocs"></span></button>
+    <button class="tile" data-go="tabCartas"><i>✉️</i><b>Cartas de cobrança</b><span id="tileCartas"></span></button>
+    <button class="tile" data-go="tabNotas"><i>🗒️</i><b>Anotações</b><span>Suas notas e arquivo</span></button>
+  </div></div>
+  <div id="inicioFunc">
   <section class="card busca-card">
     <label class="f" style="font-size:13px">Procurar servidor
       <input id="iServ" list="dlServ" placeholder="Digite o nome, as iniciais ou o MASP…" class="grande" autocomplete="off"></label>
@@ -340,6 +413,60 @@
     <button class="tile" data-go="tabPasta"><i>📁</i><b>Pasta</b><span>Tudo o que já foi emitido</span></button>
   </div>
   <section class="card" id="passos"></section>
+  </div>
+</div>
+
+<!-- ================= AGENDA ================= -->
+<div class="tab" id="tabAgenda">
+  <div class="titulo"><h1>Agenda</h1><p>Calendário da escola e os seus compromissos.</p></div>
+  <div class="acoes" style="margin:0 0 14px"><button class="pri" id="bNovoEv">+ Evento</button><button id="bImpCal">📥 Importar calendário em PDF</button><input type="file" id="fImpCal" accept="application/pdf,.pdf" hidden></div>
+  <section class="card" id="calRev" style="display:none">
+    <h2>Conferir datas do calendário</h2>
+    <p class="hint" id="calInfo"></p>
+    <label class="f" style="max-width:160px">Ano do calendário<input type="number" id="calAno"></label>
+    <div id="calLista" class="cal-lista"></div>
+    <div class="acoes"><button class="pri" id="calSalvar">Copiar para a agenda</button><button id="calCancelar">Cancelar</button></div>
+  </section>
+  <section class="card" id="agForm" style="display:none">
+    <h2>Evento</h2>
+    <div class="grid">
+      <label class="f w2">Título<input id="evTit"></label>
+      <label class="f">Data<input type="date" id="evData"></label>
+      <label class="f">Até (opcional)<input type="date" id="evFim"></label>
+      <label class="f">Horário<input type="time" id="evHora"></label>
+      <label class="f">Cor<input type="color" id="evCor" value="#1d6fd1" style="height:38px"></label>
+      <label class="f w2">Detalhes<input id="evDet"></label>
+    </div>
+    <div class="acoes"><button class="pri" id="evSalvar">Salvar</button><button id="evCancel">Cancelar</button><button class="del" id="evDel">Excluir</button></div>
+  </section>
+  <div class="ag-grid">
+    <section class="card" id="agCal"></section>
+    <div><section class="card" id="agDia"></section><section class="card" id="agProx"></section></div>
+  </div>
+</div>
+
+<!-- ================= HORÁRIOS ================= -->
+<div class="tab" id="tabHorarios">
+  <div class="titulo"><h1>Horários dos professores</h1><p>Onde cada professor(a) está agora e em cada aula do dia.</p></div>
+  <div class="acoes" id="horImportar" style="margin:0 0 14px;display:none"><button id="bHorImp">⬆ Importar planilha de horários</button><button id="bHorModelo" class="mini">Baixar modelo</button><button id="bHorLimparLocal" class="mini">Voltar aos publicados</button><input type="file" id="fHorImp" accept=".xlsx,.xls,.csv,.ods" hidden></div>
+  <div id="horCorpo"></div>
+</div>
+
+<!-- ================= ANOTAÇÕES ================= -->
+<div class="tab" id="tabNotas">
+  <div class="titulo"><h1>Anotações</h1><p>Escreva suas anotações e guarde no arquivo com o nome que quiser.</p></div>
+  <div class="acoes" style="margin:0 0 14px"><button class="pri" id="bNovaNota">+ Nova anotação</button><label class="chk" id="verTodas" style="display:none;margin-left:auto"><input type="checkbox" id="cbTodas"> ver as anotações de todos</label></div>
+  <section class="card" id="editorNota" style="display:none">
+    <input id="nTit" class="grande" placeholder="Título da anotação" style="margin-bottom:10px">
+    <textarea id="nTxt" placeholder="Escreva aqui…" style="min-height:260px;font-size:15px;line-height:1.6"></textarea>
+    <div class="row-actions"><span class="cores-nota" id="nCores"></span><small id="nSalvo" style="color:#5b6876"></small><span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap"><button class="pri" id="nArquivar">📁 Enviar para o arquivo</button><button id="nFechar">Fechar</button><button class="del" id="nExcluir">Excluir</button></span></div>
+    <small id="nInfo" style="color:#5b6876"></small>
+  </section>
+  <section class="card"><h2>Minhas anotações</h2><div id="listaNotas" class="notas-grid"></div></section>
+  <section class="card"><h2>📁 Arquivo <span class="tag" id="nArq">0</span></h2>
+    <input id="buscaArq" placeholder="Buscar no arquivo" style="max-width:300px;margin-bottom:10px">
+    <p class="hint" style="margin-top:0">Clique no nome de um arquivo para renomear.</p>
+    <div id="listaArq"></div></section>
 </div>
 
 <!-- ================= SERVIDORES ================= -->
@@ -508,7 +635,7 @@
     <div class="grid">
       <label class="f">MASP<input id="uMasp" inputmode="numeric" autocomplete="off"></label>
       <label class="f w2">Nome<input id="uNome" autocomplete="off"></label>
-      <label class="f">Senha inicial<input id="uSenha" type="text" autocomplete="off" placeholder="mínimo 6 caracteres"></label>
+      <label class="f">Senha inicial<input id="uSenha" type="text" autocomplete="off" placeholder="em branco = o próprio MASP"></label>
       <label class="f">Perfil<select id="uPerfil"><option value="usuario">Usuário</option><option value="admin">Administrador</option></select></label>
       <div class="f w2" style="gap:6px">Acesso<label class="chk"><input type="checkbox" id="uAcF" checked> Vida funcional</label><label class="chk"><input type="checkbox" id="uAcE" checked> Vida escolar</label></div>
     </div>
@@ -892,6 +1019,9 @@ function abrirAba(id){
   if(id==='tabEscola') montarEscola();
   if(id==='tabPasta') montarPasta();
   if(id==='tabInicio') montarInicio();
+  if(id==='tabAgenda') montarAgenda();
+  if(id==='tabHorarios') montarHorarios();
+  if(id==='tabNotas') montarNotas();
   if(id==='tabDocs') montarDocs();
   if(id==='tabCartas') montarCartas();
   if(id==='tabUsuarios') montarUsuarios();
@@ -1901,7 +2031,8 @@ function guiaDoMes(criar){
   return g;
 }
 function montarInicio(){
-  var hr=new Date().getHours(), nome=(DB.escola.resp||'').trim().split(/\s+/)[0];
+  montarInicioComum();
+  var hr=new Date().getHours(), nome=USR?(USR.masp===ADMIN.masp?'Reinaldo':primeiroNome(USR.nome)):'';
   document.getElementById('saudacao').textContent=(hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite')+(nome?', '+nome.charAt(0).toUpperCase()+nome.slice(1).toLowerCase():'')+'!';
   var r=refMes(), g=guiaDoMes(false);
   document.getElementById('tileGuia').textContent=MESES_EXT[r.mes]+'/'+r.ano+(g?' · '+g.linhas.length+' lançamento(s)':' · ainda não começada');
@@ -1944,7 +2075,7 @@ document.getElementById('fRestaurar').onchange=function(e){
 
 /* ====== ÁREAS (vida funcional / vida escolar) ====== */
 function temAcesso(u,area){ if(!u) return false; if(u.perfil==='admin') return true; if(!u.acesso) return true; return !!u.acesso[area]; }
-var ABA_INICIAL={funcional:'tabInicio',escolar:'tabDocs'};
+var ABA_INICIAL={funcional:'tabInicio',escolar:'tabInicio'};
 function trocarArea(area,abrir){
   if(!temAcesso(USR,area)) return;
   DB.ui.area=area; salvar();
@@ -2199,6 +2330,334 @@ document.getElementById('fLogo').onchange=function(e){
   rd.readAsDataURL(f);
 };
 
+/* ====== DADOS COMPARTILHADOS (publicados no app para todos) ====== */
+var COMP={agenda:[],horarios:null,usuarios:[],carregado:false};
+function carregarCompartilhado(){
+  if(location.protocol.indexOf('http')!==0){ COMP.carregado=true; return Promise.resolve(); }
+  var pega=function(u){ return fetch(u,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); };
+  return Promise.all([pega('dados/agenda.json'),pega('dados/horarios.json'),pega('dados/usuarios.json')]).then(function(r){
+    if(r[0]&&r[0].eventos) COMP.agenda=r[0].eventos;
+    if(r[1]&&r[1].aulas&&r[1].aulas.length) COMP.horarios=r[1];
+    if(r[2]&&r[2].usuarios) COMP.usuarios=r[2].usuarios;
+    COMP.carregado=true;
+  });
+}
+function loadScript(src){ return new Promise(function(ok,err){ var s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=err; document.head.appendChild(s); }); }
+var CDNJS='https://cdnjs.cloudflare.com/ajax/libs/';
+
+/* ====== BOAS-VINDAS ====== */
+var FEMININOS=['EMERALDA','CLAUDIA','CLÁUDIA','JAQUELINE','KAMILLA','FLAVIA','FLÁVIA'], MASCULINOS=['WANDERSON','REINALDO'];
+function primeiroNome(n){ var p=String(n||'').trim().split(/\s+/)[0]||''; return p.charAt(0).toUpperCase()+p.slice(1).toLowerCase(); }
+function ehFeminino(n){ var p=semAc(String(n||'').trim().split(/\s+/)[0]); if(MASCULINOS.map(semAc).indexOf(p)>=0) return false; if(FEMININOS.map(semAc).indexOf(p)>=0) return true; return /A$/.test(p); }
+function textoBoasVindas(u){
+  var n=primeiroNome(u.nome), f=ehFeminino(u.nome);
+  return {titulo:'Seja '+(f?'bem-vinda':'bem-vindo')+', '+n+'!',
+    texto:'Este é o app da Secretaria da '+tituloCase(DB.escola.nome||'escola')+'. Ele foi feito para facilitar o nosso dia a dia: aqui você encontra a agenda da escola com os próximos eventos, os horários dos professores, um espaço para as suas anotações e as ferramentas da secretaria. Qualquer dúvida, é só me chamar. Bom trabalho!',
+    assina:'Reinaldo'};
+}
+function mostrarBoasVindas(){
+  if(!USR) return; DB.ui.boasVindas=DB.ui.boasVindas||{};
+  if(DB.ui.boasVindas[USR.masp]) return;
+  var t=textoBoasVindas(USR), m=document.createElement('div'); m.className='modal-bv';
+  m.innerHTML='<div class="cx"><div class="emoji">👋</div><h2>'+esc(t.titulo)+'</h2><p>'+esc(t.texto)+'</p><p class="ass">— '+esc(t.assina)+'</p><button class="pri">Começar</button></div>';
+  m.querySelector('button').onclick=function(){ DB.ui.boasVindas[USR.masp]=1; salvar(); m.remove(); };
+  document.body.appendChild(m);
+}
+
+/* ====== LOGIN POR NOME ====== */
+function contasLogin(){
+  var mapa={}; mapa[ADMIN.masp]=ADMIN;
+  (COMP.usuarios||[]).forEach(function(u){ mapa[u.masp]=u; });
+  Object.keys(usuarios()).forEach(function(k){ mapa[k]=usuarios()[k]; });
+  return Object.keys(mapa).map(function(k){return mapa[k];}).filter(function(u){return !u.inativo;}).sort(function(a,b){ return (a.masp===ADMIN.masp)-(b.masp===ADMIN.masp) || primeiroNome(a.nome).localeCompare(primeiroNome(b.nome)); });
+}
+function montarListaLogin(){
+  var box=document.getElementById('listaLogin'); if(!box) return;
+  var l=contasLogin();
+  box.innerHTML=l.map(function(u){ var n=u.masp===ADMIN.masp?'Reinaldo':primeiroNome(u.nome), sob=u.masp===ADMIN.masp?'Administrador':tituloCase(String(u.nome||'').split(/\s+/).slice(1).join(' '));
+    return '<button type="button" class="pessoa" data-m="'+esc(u.masp)+'"><span class="av">'+esc(n.charAt(0))+'</span><span><b>'+esc(n)+'</b><small>'+esc(sob)+'</small></span></button>'; }).join('');
+  box.querySelectorAll('.pessoa').forEach(function(b){ b.onclick=function(){ escolherPessoa(b.dataset.m); }; });
+}
+function escolherPessoa(masp){
+  var u=contaDe(masp); if(!u) return;
+  document.getElementById('lMasp').value=masp;
+  document.getElementById('passoNome').style.display='none'; document.getElementById('passoSenha').style.display='';
+  var n=masp===ADMIN.masp?'Reinaldo':primeiroNome(u.nome);
+  document.getElementById('quemEntra').innerHTML='<span class="av">'+esc(n.charAt(0))+'</span><b>'+esc(n)+'</b>';
+  document.getElementById('lErro').textContent=''; setTimeout(function(){ document.getElementById('lSenha').focus(); },30);
+}
+document.getElementById('bTrocarPessoa').onclick=function(){ document.getElementById('passoNome').style.display=''; document.getElementById('passoSenha').style.display='none'; document.getElementById('lSenha').value=''; document.getElementById('lErro').textContent=''; };
+
+/* ====== INÍCIO: próximos eventos e professores agora ====== */
+function eventosTodos(){
+  var loc=(DB.agenda||[]).map(function(e){ return Object.assign({local:true},e); });
+  var sh=(COMP.agenda||[]).map(function(e,i){ return Object.assign({id:'c'+i,escola:true,cor:e.cor||'#7c3aed'},e); });
+  return sh.concat(loc);
+}
+function proximosEventos(n){
+  var h=hoje(); return eventosTodos().filter(function(e){ return (e.end||e.date)>=h; }).sort(function(a,b){ return (a.date+(a.time||'')).localeCompare(b.date+(b.time||'')); }).slice(0,n||6);
+}
+function dataCurta(iso){ var p=dparts(dnum(iso)); return pad(p.d)+' '+MESES[p.m].charAt(0)+MESES[p.m].slice(1).toLowerCase(); }
+var DSEM=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+function eventoCard(e){
+  var h=hoje(), quando=e.date===h||(e.date<h&&e.end>=h)?'Hoje':dataCurta(e.date)+(e.end?' a '+dataCurta(e.end):'');
+  var ds=DSEM[new Date(dnum(e.date)*DIA).getUTCDay()];
+  return '<div class="ev" style="border-left-color:'+esc(e.cor||'#1d6fd1')+'"><div class="evd"><b>'+esc(quando)+'</b><small>'+(e.end?'':esc(ds))+(e.time?' · '+esc(e.time):'')+'</small></div><div class="evt">'+esc(e.title)+(e.escola?' <span class="tag">escola</span>':'')+'</div></div>';
+}
+function montarInicioComum(){
+  var bv=document.getElementById('boasVindas');
+  if(USR){ var t=textoBoasVindas(USR); bv.innerHTML='<div><b>'+esc(t.titulo)+'</b><span>'+esc(DSEM[new Date().getDay()])+', '+dataExtenso(hoje())+'</span></div><div class="bv-emoji">🏫</div>'; }
+  var pe=proximosEventos(5);
+  document.getElementById('iEventos').innerHTML='<h2>📅 Próximos eventos</h2>'+(pe.length?pe.map(eventoCard).join(''):'<p class="vazio">Nenhum evento cadastrado. Abra a Agenda para incluir ou importar o calendário.</p>')+'<button class="mini" data-go="tabAgenda" style="margin-top:8px">Abrir agenda</button>';
+  document.getElementById('iProfs').innerHTML='<h2>🕒 Agora na escola</h2>'+agoraHtml(true)+'<button class="mini" data-go="tabHorarios" style="margin-top:8px">Ver horários</button>';
+  var esc2=document.getElementById('inicioEsc'), fun=document.getElementById('inicioFunc'), area=DB.ui.area||'funcional';
+  fun.style.display=area==='funcional'?'':'none'; esc2.style.display=area==='escolar'?'':'none';
+  if(area==='escolar'){ var ab=docsL().filter(function(d){return d.sit!=='Entregue';}).length, nc=Object.keys(DB.escolar.cartas).length;
+    document.getElementById('tileDocs').textContent=ab+' documento(s) em aberto'; document.getElementById('tileCartas').textContent=nc+' carta(s) emitida(s)'; }
+}
+
+/* ====== HORÁRIOS DOS PROFESSORES ====== */
+function horariosAtuais(){ return (DB.horarios&&DB.horarios.aulas&&DB.horarios.aulas.length)?DB.horarios:COMP.horarios; }
+function hm(s){ var m=String(s||'').match(/(\d{1,2})[:h](\d{2})/); return m?(+m[1])*60+(+m[2]):null; }
+function slotsDoDia(H,dia){
+  var aulas=H.aulas.filter(function(a){return +a.dia===dia;}), m={};
+  aulas.forEach(function(a){ var k=a.aula+'|'+(a.ini||'')+'|'+(a.fim||'')+'|'+(a.turno||''); if(!m[k]) m[k]={aula:a.aula,ini:a.ini,fim:a.fim,turno:a.turno||'',itens:[]}; m[k].itens.push(a); });
+  return Object.keys(m).map(function(k){return m[k];}).sort(function(a,b){ return (hm(a.ini)||0)-(hm(b.ini)||0) || String(a.aula).localeCompare(String(b.aula),undefined,{numeric:true}); });
+}
+function agoraHtml(curto){
+  var H=horariosAtuais(); if(!H) return '<p class="vazio">Os horários dos professores ainda não foram carregados.</p>';
+  var d=new Date(), dia=d.getDay(), min=d.getHours()*60+d.getMinutes(), sl=slotsDoDia(H,dia);
+  if(!sl.length){ var nd=null; for(var i=1;i<=7;i++){ var x=(dia+i)%7; if(slotsDoDia(H,x).length){ nd=x; break; } } return '<p class="vazio">Hoje não há aulas.'+(nd!=null?' Próximo dia de aula: '+DSEM[nd].toLowerCase()+'.':'')+'</p>'; }
+  var atual=sl.find(function(s){ var a=hm(s.ini), b=hm(s.fim); return a!=null&&b!=null&&min>=a&&min<b; });
+  var prox=sl.find(function(s){ var a=hm(s.ini); return a!=null&&a>min; });
+  var mostra=atual||prox; if(!mostra) return '<p class="vazio">As aulas de hoje já terminaram.</p>';
+  var itens=mostra.itens.slice().sort(function(a,b){return String(a.prof).localeCompare(String(b.prof));});
+  var lim=curto?8:999;
+  return '<div class="agora-cab">'+(atual?'<span class="tag" style="background:#e6f4ea;color:#1e6b33">Agora</span>':'<span class="tag">Próxima</span>')+' '+esc(mostra.aula)+'ª aula'+(mostra.ini?' · '+esc(mostra.ini)+'–'+esc(mostra.fim):'')+(mostra.turno?' · '+esc(mostra.turno):'')+'</div>'+
+    '<div class="prof-lista">'+itens.slice(0,lim).map(function(a){ return '<div class="prof"><b>'+esc(a.prof||'—')+'</b><span>'+esc(a.turma||'')+(a.disc?' · '+esc(a.disc):'')+(a.sala?' · sala '+esc(a.sala):'')+'</span></div>'; }).join('')+'</div>'+(itens.length>lim?'<small class="vazio">e mais '+(itens.length-lim)+'…</small>':'');
+}
+var HDIA=null, HPROF='';
+function montarHorarios(){
+  var H=horariosAtuais(), box=document.getElementById('horCorpo');
+  document.getElementById('horImportar').style.display=(USR&&USR.perfil==='admin')?'':'none';
+  if(!H){ box.innerHTML='<section class="card"><p class="vazio">Os horários ainda não foram carregados. '+(USR&&USR.perfil==='admin'?'Envie o arquivo dos horários para ser publicado para todos, ou importe uma planilha aqui neste aparelho.':'Assim que a secretaria publicar, eles aparecem aqui.')+'</p></section>'; return; }
+  if(HDIA==null){ var d=new Date().getDay(); HDIA=(d===0||d===6)?1:d; }
+  var dias=[1,2,3,4,5,6].filter(function(d){ return slotsDoDia(H,d).length; });
+  var profs={}, turmas={}; H.aulas.forEach(function(a){ if(a.prof) profs[a.prof]=1; if(a.turma) turmas[a.turma]=1; });
+  var tl=Object.keys(turmas).sort(function(a,b){return a.localeCompare(b,undefined,{numeric:true});});
+  var h='<section class="card"><div class="agora-box">'+agoraHtml(false)+'</div></section>';
+  h+='<section class="card"><div class="row-actions" style="margin:0 0 12px"><div class="seg">'+dias.map(function(d){return '<button data-dia="'+d+'" class="'+(d===HDIA?'on':'')+'">'+DSEM[d]+'</button>';}).join('')+'</div>'+
+    '<input id="horBusca" list="dlProfs" placeholder="Procurar professor(a)" value="'+esc(HPROF)+'" style="max-width:260px"><datalist id="dlProfs">'+Object.keys(profs).sort().map(function(p){return '<option value="'+esc(p)+'">';}).join('')+'</datalist>'+(HPROF?'<button class="mini" id="horLimpa">✕ limpar</button>':'')+'</div>';
+  var sl=slotsDoDia(H,HDIA);
+  if(HPROF){
+    var q=semAc(HPROF);
+    h+='<h3 style="margin:4px 0 8px;color:#16385c">'+esc(HPROF)+' · semana</h3><div style="overflow:auto"><table class="ed hor"><thead><tr><th>Aula</th>'+dias.map(function(d){return '<th>'+DSEM[d]+'</th>';}).join('')+'</tr></thead><tbody>';
+    var nums={}; H.aulas.forEach(function(a){ nums[a.aula+'|'+(a.turno||'')]={aula:a.aula,ini:a.ini,fim:a.fim,turno:a.turno||''}; });
+    Object.keys(nums).map(function(k){return nums[k];}).sort(function(a,b){return (hm(a.ini)||0)-(hm(b.ini)||0)||String(a.aula).localeCompare(String(b.aula),undefined,{numeric:true});}).forEach(function(n){
+      h+='<tr><td><b>'+esc(n.aula)+'ª</b><small style="display:block;color:#5b6876">'+esc(n.ini||'')+(n.fim?'–'+esc(n.fim):'')+'</small></td>'+dias.map(function(d){ var a=H.aulas.find(function(x){ return +x.dia===d && x.aula==n.aula && (x.turno||'')===n.turno && semAc(x.prof).indexOf(q)>=0; }); return '<td>'+(a?'<b>'+esc(a.turma)+'</b><small style="display:block;color:#5b6876">'+esc(a.disc||'')+(a.sala?' · '+esc(a.sala):'')+'</small>':'<span style="color:#c3ccd6">—</span>')+'</td>'; }).join('')+'</tr>';
+    });
+    h+='</tbody></table></div>';
+  } else {
+    h+='<div style="overflow:auto"><table class="ed hor"><thead><tr><th>Aula</th>'+tl.map(function(t){return '<th>'+esc(t)+'</th>';}).join('')+'</tr></thead><tbody>'+
+      sl.map(function(s){ return '<tr><td><b>'+esc(s.aula)+'ª</b><small style="display:block;color:#5b6876">'+esc(s.ini||'')+(s.fim?'–'+esc(s.fim):'')+'</small></td>'+tl.map(function(t){ var a=s.itens.find(function(x){return x.turma===t;}); return '<td>'+(a?'<button class="link-prof" data-p="'+esc(a.prof)+'">'+esc(a.prof||'')+'</button><small style="display:block;color:#5b6876">'+esc(a.disc||'')+'</small>':'')+'</td>'; }).join('')+'</tr>'; }).join('')+
+      '</tbody></table></div><p class="hint" style="margin-top:8px">Toque no nome de um(a) professor(a) para ver a semana dele(a).</p>';
+  }
+  h+='</section>';
+  var origem=(DB.horarios&&DB.horarios.aulas&&DB.horarios.aulas.length)?'importados neste aparelho':'publicados pela secretaria';
+  h+='<p class="hint">Horários '+origem+(H.atualizado?' · atualizados em '+esc(H.atualizado):'')+'.</p>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-dia]').forEach(function(b){ b.onclick=function(){ HDIA=+b.dataset.dia; montarHorarios(); }; });
+  box.querySelectorAll('[data-p]').forEach(function(b){ b.onclick=function(){ HPROF=b.dataset.p; montarHorarios(); window.scrollTo(0,0); }; });
+  var hb=document.getElementById('horBusca'); hb.onchange=function(){ HPROF=hb.value.trim(); montarHorarios(); };
+  var hl=document.getElementById('horLimpa'); if(hl) hl.onclick=function(){ HPROF=''; montarHorarios(); };
+}
+document.getElementById('bHorModelo').onclick=function(){
+  if(typeof XLSX==='undefined'){ toast('Precisa de internet'); return; }
+  var aoa=[['Dia','Aula','Início','Fim','Turma','Professor','Disciplina','Sala','Turno'],['Segunda',1,'07:00','07:50','6º ano A','MARIA DA SILVA','Ciências','12','Manhã']];
+  var ws=XLSX.utils.aoa_to_sheet(aoa), wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Horários'); XLSX.writeFile(wb,'modelo-horarios.xlsx');
+};
+document.getElementById('bHorImp').onclick=function(){ document.getElementById('fHorImp').click(); };
+document.getElementById('fHorImp').onchange=function(e){
+  var f=e.target.files[0]; if(!f) return;
+  if(typeof XLSX==='undefined'){ toast('Precisa de internet para ler a planilha'); e.target.value=''; return; }
+  var rd=new FileReader(); rd.onload=function(){ try{
+    var wb=XLSX.read(rd.result,{type:'array'}), rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:''});
+    var hi=rows.findIndex(function(r){ return r.map(norm).indexOf('professor')>=0; }); if(hi<0) throw 0;
+    var cab=rows[hi].map(norm), ix=function(){ for(var i=0;i<arguments.length;i++){ var j=cab.indexOf(arguments[i]); if(j>=0) return j; } return -1; };
+    var c={dia:ix('dia','diadasemana'),aula:ix('aula','horario','modulo'),ini:ix('inicio','horainicio','entrada'),fim:ix('fim','horafim','termino','saida'),turma:ix('turma','serie'),prof:ix('professor','professora','docente'),disc:ix('disciplina','conteudo','materia'),sala:ix('sala'),turno:ix('turno')};
+    var DN={seg:1,ter:2,qua:3,qui:4,sex:5,sab:6,dom:0};
+    var aulas=rows.slice(hi+1).map(function(r){ var dd=norm(r[c.dia]).slice(0,3); var dia=DN[dd]!=null?DN[dd]:(+r[c.dia]||null);
+      return {dia:dia,aula:String(r[c.aula]||'').replace(/\D/g,'')||r[c.aula],ini:c.ini>=0?r[c.ini]:'',fim:c.fim>=0?r[c.fim]:'',turma:String(r[c.turma]||'').trim(),prof:String(r[c.prof]||'').trim().toUpperCase(),disc:c.disc>=0?String(r[c.disc]||'').trim():'',sala:c.sala>=0?String(r[c.sala]||'').trim():'',turno:c.turno>=0?String(r[c.turno]||'').trim():''}; })
+      .filter(function(a){ return a.dia!=null && a.prof && a.turma; });
+    if(!aulas.length) throw 0;
+    DB.horarios={aulas:aulas,atualizado:fmtS(hoje())}; salvar(); toast(aulas.length+' aulas importadas'); montarHorarios();
+  }catch(err){ toast('Não consegui ler: a planilha precisa das colunas Dia, Aula, Turma e Professor'); } e.target.value=''; };
+  rd.readAsArrayBuffer(f);
+};
+document.getElementById('bHorLimparLocal').onclick=function(){ if(!DB.horarios){ toast('Não há horários importados neste aparelho'); return; } if(!confirm('Apagar os horários importados neste aparelho e voltar aos publicados pela secretaria?')) return; DB.horarios=null; salvar(); montarHorarios(); };
+
+/* ====== AGENDA ====== */
+var AGM=null, AGSEL=null;
+function montarAgenda(){
+  DB.agenda=DB.agenda||[];
+  var h0=new Date(); if(!AGM) AGM=new Date(h0.getFullYear(),h0.getMonth(),1); if(!AGSEL) AGSEL=hoje();
+  var y=AGM.getFullYear(), m=AGM.getMonth(), ini=new Date(y,m,1).getDay(), nd=new Date(y,m+1,0).getDate();
+  var evs=eventosTodos(), porDia={};
+  evs.forEach(function(e){ var a=dnum(e.date), b=dnum(e.end||e.date); if(a==null) return; for(var n=a;n<=Math.min(b,a+62);n++){ var p=dparts(n), k=p.y+'-'+pad(p.m+1)+'-'+pad(p.d); (porDia[k]=porDia[k]||[]).push(e); } });
+  var cells=''; for(var i=0;i<ini;i++) cells+='<div class="dia vazio"></div>';
+  for(var d=1;d<=nd;d++){ var k=y+'-'+pad(m+1)+'-'+pad(d), l=porDia[k]||[];
+    cells+='<button class="dia'+(k===hoje()?' hoje':'')+(k===AGSEL?' sel':'')+'" data-k="'+k+'"><span>'+d+'</span><i>'+l.slice(0,3).map(function(e){return '<em style="background:'+esc(e.cor||'#1d6fd1')+'"></em>';}).join('')+'</i></button>'; }
+  var sel=porDia[AGSEL]||[];
+  document.getElementById('agCal').innerHTML='<div class="ag-top"><button class="mini" id="agPrev">‹</button><b>'+MESES_EXT[m].charAt(0)+MESES_EXT[m].slice(1).toLowerCase()+' de '+y+'</b><button class="mini" id="agNext">›</button><button class="mini" id="agHoje">Hoje</button></div>'+
+    '<div class="sem">'+['D','S','T','Q','Q','S','S'].map(function(x){return '<span>'+x+'</span>';}).join('')+'</div><div class="grade-mes">'+cells+'</div>';
+  document.getElementById('agDia').innerHTML='<h2>'+esc(DSEM[new Date(dnum(AGSEL)*DIA).getUTCDay()])+', '+dataExtenso(AGSEL)+'</h2>'+
+    (sel.length?sel.map(function(e){ return '<div class="ev" style="border-left-color:'+esc(e.cor||'#1d6fd1')+'"><div class="evd"><b>'+esc(e.time||'')+'</b></div><div class="evt">'+esc(e.title)+(e.details?'<small>'+esc(e.details)+'</small>':'')+(e.escola?' <span class="tag">escola</span>':'')+'</div>'+(e.local?'<button class="mini" data-ed="'+esc(e.id)+'">Editar</button>':'')+'</div>'; }).join(''):'<p class="vazio">Nada marcado neste dia.</p>');
+  var pe=proximosEventos(12);
+  document.getElementById('agProx').innerHTML='<h2>Próximos eventos</h2>'+(pe.length?pe.map(eventoCard).join(''):'<p class="vazio">Nenhum evento futuro.</p>');
+  document.querySelectorAll('#agCal [data-k]').forEach(function(b){ b.onclick=function(){ AGSEL=b.dataset.k; montarAgenda(); }; });
+  document.getElementById('agPrev').onclick=function(){ AGM=new Date(y,m-1,1); montarAgenda(); };
+  document.getElementById('agNext').onclick=function(){ AGM=new Date(y,m+1,1); montarAgenda(); };
+  document.getElementById('agHoje').onclick=function(){ AGM=null; AGSEL=hoje(); montarAgenda(); };
+  document.querySelectorAll('#agDia [data-ed]').forEach(function(b){ b.onclick=function(){ abrirEvento(DB.agenda.find(function(x){return x.id===b.dataset.ed;})); }; });
+}
+function abrirEvento(ev){
+  var f=document.getElementById('agForm'); f.style.display=''; f.dataset.id=ev?ev.id:'';
+  document.getElementById('evTit').value=ev?ev.title:''; document.getElementById('evData').value=ev?ev.date:(AGSEL||hoje()); document.getElementById('evFim').value=ev?(ev.end||''):'';
+  document.getElementById('evHora').value=ev?(ev.time||''):''; document.getElementById('evDet').value=ev?(ev.details||''):''; document.getElementById('evCor').value=ev?(ev.cor||'#1d6fd1'):'#1d6fd1';
+  document.getElementById('evDel').style.display=ev?'':'none'; f.scrollIntoView({behavior:'smooth',block:'center'}); document.getElementById('evTit').focus();
+}
+document.getElementById('bNovoEv').onclick=function(){ abrirEvento(null); };
+document.getElementById('evCancel').onclick=function(){ document.getElementById('agForm').style.display='none'; };
+document.getElementById('evSalvar').onclick=function(){
+  var f=document.getElementById('agForm'), t=document.getElementById('evTit').value.trim(), d=document.getElementById('evData').value;
+  if(!t||!d){ toast('Informe o título e a data'); return; }
+  var o={id:f.dataset.id||uid('e'),title:t,date:d,end:document.getElementById('evFim').value>d?document.getElementById('evFim').value:'',time:document.getElementById('evHora').value,details:document.getElementById('evDet').value.trim(),cor:document.getElementById('evCor').value,autor:USR?USR.nome:''};
+  var i=DB.agenda.findIndex(function(x){return x.id===o.id;}); if(i>=0) DB.agenda[i]=o; else DB.agenda.push(o);
+  salvar(); f.style.display='none'; AGSEL=d; var dd=new Date(dnum(d)*DIA); AGM=new Date(dd.getUTCFullYear(),dd.getUTCMonth(),1); montarAgenda(); toast('Evento salvo');
+};
+document.getElementById('evDel').onclick=function(){ var id=document.getElementById('agForm').dataset.id; if(!id||!confirm('Excluir este evento?')) return; DB.agenda=DB.agenda.filter(function(x){return x.id!==id;}); salvar(); document.getElementById('agForm').style.display='none'; montarAgenda(); };
+
+/* importar calendário em PDF (mesma leitura do app BC) */
+function normTxt(t){ return semAc(t).replace(/[^A-Z0-9]/g,''); }
+function mesDe(t){ var k=semAc(t).slice(0,3); return {JAN:1,FEV:2,MAR:3,ABR:4,MAI:5,JUN:6,JUL:7,AGO:8,SET:9,OUT:10,NOV:11,DEZ:12}[k]||0; }
+function pdfLinhas(file){
+  var go=window.pdfjsLib?Promise.resolve():loadScript(CDNJS+'pdf.js/3.11.174/pdf.min.js').then(function(){ pdfjsLib.GlobalWorkerOptions.workerSrc=CDNJS+'pdf.js/3.11.174/pdf.worker.min.js'; });
+  return go.then(function(){ return file.arrayBuffer(); }).then(function(buf){ return pdfjsLib.getDocument({data:new Uint8Array(buf)}).promise; }).then(function(pdf){
+    var out=[], n=1;
+    function pag(){ if(n>pdf.numPages) return out; return pdf.getPage(n).then(function(pg){ return pg.getTextContent(); }).then(function(tc){ var ls=[];
+      tc.items.forEach(function(it){ if(!it.str.trim()) return; var y=it.transform[5], x=it.transform[4]; var L=ls.find(function(l){return Math.abs(l.y-y)<3;}); if(!L) ls.push(L={y:y,it:[]}); L.it.push({x:x,s:it.str}); });
+      ls.sort(function(a,b){return b.y-a.y;}).forEach(function(l){ out.push(l.it.sort(function(a,b){return a.x-b.x;}).map(function(o){return o.s;}).join(' ').replace(/\s+/g,' ').trim()); }); n++; return pag(); }); }
+    return pag();
+  });
+}
+function parseCalendario(lines,year){
+  var ev=[], ctx=0, MR='(jan(?:eiro)?|fev(?:ereiro)?|mar(?:[cç]o)?|abr(?:il)?|mai(?:o)?|jun(?:ho)?|jul(?:ho)?|ago(?:sto)?|set(?:embro)?|out(?:ubro)?|nov(?:embro)?|dez(?:embro)?)\\.?';
+  var clean=function(t){ return t.replace(/^[\s\-–—:;,.)|•*]+/,'').replace(/[\s\-–—:;,|]+$/,'').trim(); };
+  var okDesc=function(t){ return /[A-Za-zÀ-ÿ]{3,}/.test(t)&&!new RegExp('^'+MR+'(\\s+de)?(\\s+\\d{4})?$','i').test(t); };
+  var add=function(d,m,y,d2,m2,desc){ if(!m||d<1||d>31||m>12) return; desc=clean(desc); if(!okDesc(desc)) return; var yy=y||year; var k=yy+'-'+pad(m)+'-'+pad(d), end=null;
+    if(d2){ var mm=m2||m, ey=yy; if(mm<m) ey=yy+1; end=ey+'-'+pad(mm)+'-'+pad(d2); if(end<=k) end=null; } ev.push({date:k,end:end,title:desc.slice(0,90)}); };
+  lines.forEach(function(raw){ var line=raw.replace(/\s+/g,' ').trim(); if(!line) return; var m;
+    var head=line.match(new RegExp('^'+MR+'(?:\\s+de)?(?:\\s*[/-]?\\s*(\\d{4}))?\\s*$','i')); if(head){ ctx=mesDe(head[1]); return; }
+    var nums=[...line.matchAll(/(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?(?:\s*(?:a|à|até|-|–)\s*(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?)?/g)];
+    if(nums.length){ var desc=line; nums.forEach(function(x){ desc=desc.replace(x[0],' '); }); desc=desc.replace(/\b(dia|dias|de|a|e|até)\b\s*(?=[\s,;:\-–]*$)/gi,'');
+      nums.forEach(function(x){ var y=x[3]?(x[3].length===2?2000+ +x[3]:+x[3]):null; add(+x[1],+x[2],y,x[4]?+x[4]:null,x[5]?+x[5]:null,desc); }); return; }
+    var tx=[...line.matchAll(new RegExp('(\\d{1,2})(?:\\s*(?:a|à|até|-|–)\\s*(\\d{1,2}))?\\s+de\\s+'+MR+'(?:\\s+de\\s+(\\d{4}))?','gi'))];
+    if(tx.length){ var desc2=line; tx.forEach(function(x){ desc2=desc2.replace(x[0],' '); }); tx.forEach(function(x){ add(+x[1],mesDe(x[3]),x[4]?+x[4]:null,x[2]?+x[2]:null,null,desc2); }); return; }
+    if(ctx&&(m=line.match(/^(\d{1,2})((?:\s*(?:,|e|a|à|-|–)\s*\d{1,2})*)\s*[-–—:.)]?\s+(.+)$/))){ var rest=m[2]||'', d3=m[3]; if(/^\d/.test(d3)) return; var rng=rest.match(/^\s*(?:a|à|-|–)\s*(\d{1,2})\s*$/);
+      if(rng) add(+m[1],ctx,null,+rng[1],null,d3); else { add(+m[1],ctx,null,null,null,d3); (rest.match(/\d{1,2}/g)||[]).forEach(function(dd){ add(+dd,ctx,null,null,null,d3); }); } }
+  });
+  var seen={}; return ev.filter(function(e){ var k=e.date+'|'+normTxt(e.title); if(seen[k]) return false; seen[k]=1; return true; }).sort(function(a,b){return a.date.localeCompare(b.date);});
+}
+var CAL={linhas:[],nome:''};
+document.getElementById('bImpCal').onclick=function(){ document.getElementById('fImpCal').click(); };
+document.getElementById('fImpCal').onchange=function(e){
+  var f=e.target.files[0]; if(!f) return; CAL.nome=f.name; toast('Lendo o PDF…');
+  pdfLinhas(f).then(function(l){ CAL.linhas=l; e.target.value='';
+    if(l.join('').replace(/\s/g,'').length<20){ toast('Este PDF parece ser uma imagem, sem texto para ler.'); return; }
+    var anos={}; l.join(' ').replace(/\b(20\d{2})\b/g,function(_,a){ anos[a]=(anos[a]||0)+1; });
+    var best=Object.keys(anos).sort(function(a,b){return anos[b]-anos[a];})[0];
+    document.getElementById('calAno').value=best||new Date().getFullYear(); desenharCal(); document.getElementById('calRev').style.display='';
+    document.getElementById('calRev').scrollIntoView({behavior:'smooth'});
+  }).catch(function(){ e.target.value=''; toast('Não foi possível ler o PDF (é preciso internet na primeira vez).'); });
+};
+function desenharCal(){
+  var ano=+document.getElementById('calAno').value||new Date().getFullYear(), evs=parseCalendario(CAL.linhas,ano), box=document.getElementById('calLista');
+  var existe=function(e){ return eventosTodos().some(function(x){ return x.date===e.date && normTxt(x.title)===normTxt(e.title); }); };
+  document.getElementById('calInfo').textContent=evs.length?(evs.length+' data(s) encontradas em “'+CAL.nome+'”. Confira, corrija e desmarque o que não quiser.'):'Nenhuma data com descrição foi encontrada neste PDF.';
+  box.innerHTML=evs.map(function(e){ return '<div class="cal-row"><input type="checkbox" '+(existe(e)?'':'checked')+' style="width:auto"><input type="date" value="'+e.date+'"><input type="date" value="'+(e.end||'')+'" title="Até (opcional)"><input value="'+esc(e.title)+'"></div>'; }).join('');
+}
+document.getElementById('calAno').onchange=desenharCal;
+document.getElementById('calCancelar').onclick=function(){ document.getElementById('calRev').style.display='none'; };
+document.getElementById('calSalvar').onclick=function(){
+  var n=0, first=null; DB.agenda=DB.agenda||[];
+  document.querySelectorAll('#calLista .cal-row').forEach(function(r){ var i=r.querySelectorAll('input'); if(!i[0].checked) return; var d=i[1].value, f=i[2].value, t=i[3].value.trim(); if(!d||!t) return;
+    if(eventosTodos().some(function(x){ return x.date===d && normTxt(x.title)===normTxt(t); })) return;
+    DB.agenda.push({id:uid('e'),title:t,date:d,end:f>d?f:'',time:'',details:'Importado de '+CAL.nome,cor:'#7c3aed',autor:USR?USR.nome:''}); n++; first=first||d; });
+  salvar(); document.getElementById('calRev').style.display='none';
+  if(first){ AGSEL=first; var dd=new Date(dnum(first)*DIA); AGM=new Date(dd.getUTCFullYear(),dd.getUTCMonth(),1); }
+  montarAgenda(); toast(n+' evento(s) copiados para a agenda');
+};
+
+/* ====== ANOTAÇÕES + ARQUIVO ====== */
+var NOTA=null;
+function minhasNotas(){ DB.notas=DB.notas||[]; return DB.notas.filter(function(n){ return USR && (n.autor===USR.masp || (USR.perfil==='admin' && DB.ui.verTodasNotas)); }); }
+var CORES_NOTA=['#1d6fd1','#2e9b4f','#c0392b','#d68910','#7c3aed','#16385c'];
+function montarNotas(){
+  var l=minhasNotas(), ab=l.filter(function(n){return !n.arquivada;}).sort(function(a,b){return b.atualizado.localeCompare(a.atualizado);}), arq=l.filter(function(n){return n.arquivada;});
+  var q=semAc(document.getElementById('buscaArq').value||'');
+  arq=arq.filter(function(n){ return !q || semAc(n.nomeArquivo+' '+n.texto).indexOf(q)>=0; }).sort(function(a,b){ return (a.nomeArquivo||'').localeCompare(b.nomeArquivo||''); });
+  document.getElementById('verTodas').style.display=(USR&&USR.perfil==='admin')?'':'none'; document.getElementById('cbTodas').checked=!!DB.ui.verTodasNotas;
+  document.getElementById('listaNotas').innerHTML= ab.length ? ab.map(function(n){ return '<article class="nota" style="border-left-color:'+esc(n.cor)+'"><b>'+esc(n.titulo||'Sem título')+'</b><p>'+esc((n.texto||'').slice(0,220))+'</p><small>'+dataHora(n.atualizado)+(USR&&n.autor!==USR.masp?' · '+esc(n.autorNome||''):'')+'</small><div class="row-actions" style="margin-top:6px"><button class="mini" data-n="abrir" data-id="'+n.id+'">Abrir</button><button class="mini" data-n="arq" data-id="'+n.id+'">📁 Enviar para o arquivo</button></div></article>'; }).join('')
+    : '<p class="vazio">Nenhuma anotação. Clique em "+ Nova anotação" para começar.</p>';
+  document.getElementById('nArq').textContent=arq.length;
+  document.getElementById('listaArq').innerHTML= arq.length ? arq.map(function(n){ return '<div class="arq"><span class="ic">📄</span><input class="nome-arq" data-id="'+n.id+'" value="'+esc(n.nomeArquivo||n.titulo||'Sem nome')+'" title="Clique para renomear"><small>'+dataHora(n.atualizado)+'</small><button class="mini" data-n="abrir" data-id="'+n.id+'">Abrir</button><button class="mini" data-n="word" data-id="'+n.id+'">⬇ Word</button><button class="mini" data-n="txt" data-id="'+n.id+'">⬇ Texto</button><button class="mini" data-n="volta" data-id="'+n.id+'">↩ Tirar do arquivo</button><button class="mini del" data-n="del" data-id="'+n.id+'">✕</button></div>'; }).join('')
+    : '<p class="vazio">O arquivo está vazio. Use "📁 Enviar para o arquivo" numa anotação para guardar aqui.</p>';
+  document.querySelectorAll('#listaArq .nome-arq').forEach(function(el){ el.onchange=function(){ var n=DB.notas.find(function(x){return x.id===el.dataset.id;}); if(!n) return; n.nomeArquivo=el.value.trim()||n.titulo||'Sem nome'; el.value=n.nomeArquivo; salvar(); toast('Arquivo renomeado'); }; });
+}
+function abrirNota(n){
+  NOTA=n||{id:uid('n'),autor:USR.masp,autorNome:USR.nome,titulo:'',texto:'',cor:CORES_NOTA[0],criado:new Date().toISOString(),atualizado:new Date().toISOString(),arquivada:false};
+  var ed=document.getElementById('editorNota'); ed.style.display='';
+  document.getElementById('nTit').value=NOTA.titulo; document.getElementById('nTxt').value=NOTA.texto;
+  document.getElementById('nCores').innerHTML=CORES_NOTA.map(function(c){return '<button type="button" data-c="'+c+'" style="background:'+c+'" class="'+(c===NOTA.cor?'on':'')+'"></button>';}).join('');
+  document.querySelectorAll('#nCores [data-c]').forEach(function(b){ b.onclick=function(){ NOTA.cor=b.dataset.c; document.querySelectorAll('#nCores button').forEach(function(x){x.classList.toggle('on',x===b);}); gravarNota(); }; });
+  document.getElementById('nInfo').textContent=NOTA.arquivada?'Esta anotação está no arquivo como “'+(NOTA.nomeArquivo||'')+'”.':'';
+  ed.scrollIntoView({behavior:'smooth',block:'start'}); (NOTA.titulo?document.getElementById('nTxt'):document.getElementById('nTit')).focus();
+}
+function gravarNota(){
+  if(!NOTA) return; NOTA.titulo=document.getElementById('nTit').value; NOTA.texto=document.getElementById('nTxt').value; NOTA.atualizado=new Date().toISOString();
+  DB.notas=DB.notas||[]; if(!DB.notas.some(function(x){return x.id===NOTA.id;})){ if(!NOTA.titulo.trim()&&!NOTA.texto.trim()) return; DB.notas.push(NOTA); }
+  salvar(); document.getElementById('nSalvo').textContent='Salvo '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+}
+['nTit','nTxt'].forEach(function(id){ document.getElementById(id).addEventListener('input',function(){ clearTimeout(gravarNota._t); gravarNota._t=setTimeout(gravarNota,400); }); });
+document.getElementById('bNovaNota').onclick=function(){ abrirNota(null); };
+document.getElementById('nFechar').onclick=function(){ gravarNota(); NOTA=null; document.getElementById('editorNota').style.display='none'; montarNotas(); };
+document.getElementById('nArquivar').onclick=function(){ gravarNota(); if(!NOTA||!DB.notas.some(function(x){return x.id===NOTA.id;})){ toast('Escreva algo antes'); return; } arquivarNota(NOTA); document.getElementById('editorNota').style.display='none'; NOTA=null; };
+document.getElementById('nExcluir').onclick=function(){ if(!NOTA) return; if(!confirm('Excluir esta anotação?')) return; DB.notas=DB.notas.filter(function(x){return x.id!==NOTA.id;}); salvar(); NOTA=null; document.getElementById('editorNota').style.display='none'; montarNotas(); };
+function arquivarNota(n){
+  var nome=prompt('Nome do arquivo:', n.nomeArquivo||n.titulo||('Anotação '+fmtS(hoje())));
+  if(nome==null) return; n.nomeArquivo=nome.trim()||n.titulo||'Anotação'; n.arquivada=true; salvar(); montarNotas(); toast('Enviado para o arquivo');
+}
+document.getElementById('cbTodas').onchange=function(e){ DB.ui.verTodasNotas=e.target.checked; salvar(); montarNotas(); };
+document.getElementById('buscaArq').oninput=montarNotas;
+document.getElementById('tabNotas').addEventListener('click',function(e){
+  var b=e.target.closest('[data-n]'); if(!b) return; var n=(DB.notas||[]).find(function(x){return x.id===b.dataset.id;}); if(!n) return; var a=b.dataset.n;
+  if(a==='abrir') abrirNota(n);
+  if(a==='arq') arquivarNota(n);
+  if(a==='volta'){ n.arquivada=false; salvar(); montarNotas(); }
+  if(a==='del'){ if(!confirm('Excluir “'+(n.nomeArquivo||n.titulo)+'” do arquivo?')) return; DB.notas=DB.notas.filter(function(x){return x!==n;}); salvar(); montarNotas(); }
+  if(a==='txt') baixar(new Blob(['﻿'+(n.titulo?n.titulo+'\r\n\r\n':'')+String(n.texto||'').replace(/\n/g,'\r\n')],{type:'text/plain'}), nomeArq(n.nomeArquivo||n.titulo||'Anotacao')+'.txt');
+  if(a==='word'){ if(!precisaZip()) return; docxTexto(n.titulo||n.nomeArquivo,n.texto,(n.autorNome||'')+' · '+dataHora(n.atualizado)).then(function(bl){ baixar(bl, nomeArq(n.nomeArquivo||n.titulo||'Anotacao')+'.docx'); }); }
+});
+function docxTexto(titulo,texto,rodape){
+  var P=function(t,o){ o=o||{}; return '<w:p><w:pPr><w:spacing w:after="'+(o.af==null?120:o.af)+'" w:line="300" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>'+(o.b?'<w:b/>':'')+(o.c?'<w:color w:val="'+o.c+'"/>':'')+'<w:sz w:val="'+(o.sz||23)+'"/></w:rPr><w:t xml:space="preserve">'+xesc(t)+'</w:t></w:r></w:p>'; };
+  var corpo=P(titulo||'',{b:1,c:'16385C',sz:32,af:80})+P(rodape||'',{c:'7A8796',sz:18,af:240})+String(texto||'').split('\n').map(function(l){return P(l);}).join('');
+  var z=new JSZip();
+  z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+  z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  z.file('word/document.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+corpo+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1418" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>');
+  return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+
 /* ====== LOGIN ====== */
 var ADMIN={masp:'13539234',nome:'ADMINISTRADOR',perfil:'admin',salt:'e5112bd7172268e9ed7d9769453b7e32',hash:'9c5f71458b45278290eb2060c2c1bb31eb1a18c65b0d24ad438dfea75cb2fc99',fixo:true};
 var USR=null, ITER=210000;
@@ -2212,7 +2671,7 @@ function gerarHash(masp,senha,saltHex){
 function novoSalt(){ var u=new Uint8Array(16); crypto.getRandomValues(u); return hexDe(u); }
 function soDig(m){ return String(m||'').replace(/\D/g,''); }
 function usuarios(){ DB.usuarios=DB.usuarios||{}; return DB.usuarios; }
-function contaDe(masp){ masp=soDig(masp); var u=usuarios()[masp]; if(u) return u; if(masp===ADMIN.masp) return ADMIN; return null; }
+function contaDe(masp){ masp=soDig(masp); var u=usuarios()[masp]; if(u) return u; var c=(COMP.usuarios||[]).find(function(x){return x.masp===masp;}); if(c) return c; if(masp===ADMIN.masp) return ADMIN; return null; }
 function entrarComo(u){
   USR={masp:u.masp,nome:u.nome,perfil:u.perfil,acesso:u.acesso}; try{ sessionStorage.setItem('secretariaSessao',JSON.stringify({masp:u.masp,t:Date.now()})); }catch(e){}
   document.body.classList.remove('bloqueado'); document.getElementById('telaLogin').style.display='none';
@@ -2220,21 +2679,24 @@ function entrarComo(u){
   document.getElementById('bRestaurar').style.display=USR.perfil==='admin'?'':'none';
   document.getElementById('chipUsuario').innerHTML='<b>👤 '+esc(u.nome||'')+'</b>MASP '+esc(u.masp)+(u.perfil==='admin'?' · administrador':'');
   var area=(DB.ui.area&&temAcesso(USR,DB.ui.area))?DB.ui.area:(temAcesso(USR,'funcional')?'funcional':'escolar'); trocarArea(area,true); toqueAtividade();
+  setTimeout(mostrarBoasVindas,250);
 }
 function bloquear(msg){
   USR=null; try{ sessionStorage.removeItem('secretariaSessao'); }catch(e){}
   document.body.classList.add('bloqueado'); var t=document.getElementById('telaLogin'); t.style.display='grid';
   document.getElementById('lSenha').value=''; document.getElementById('lErro').textContent=msg||'';
-  document.getElementById('loginEscola').textContent=(DB.escola.nome||'Entre com seu MASP e senha');
-  setTimeout(function(){ var m=document.getElementById('lMasp'); (m.value?document.getElementById('lSenha'):m).focus(); },50);
+  document.getElementById('loginEscola').textContent=(DB.escola.nome||'Secretaria escolar');
+  document.getElementById('passoNome').style.display=''; document.getElementById('passoSenha').style.display='none'; document.getElementById('lMasp').value=''; document.getElementById('lblMasp').style.display='none';
+  if(typeof montarListaLogin==='function') montarListaLogin();
 }
 document.getElementById('formLogin').addEventListener('submit',function(e){
   e.preventDefault(); var masp=soDig(document.getElementById('lMasp').value), senha=document.getElementById('lSenha').value, err=document.getElementById('lErro');
+  if(!masp){ err.textContent='Escolha quem está entrando.'; return; }
   var u=contaDe(masp); if(!u||u.inativo){ err.textContent='MASP ou senha incorretos.'; return; }
   document.getElementById('bEntrar').disabled=true; err.textContent='Conferindo…';
   gerarHash(u.masp,senha,u.salt).then(function(hx){
     document.getElementById('bEntrar').disabled=false;
-    if(hx!==u.hash){ err.textContent='MASP ou senha incorretos.'; return; }
+    if(hx!==u.hash){ err.textContent='Senha incorreta.'; document.getElementById('lSenha').select(); return; }
     err.textContent=''; entrarComo(u);
     if(u.trocar){ setTimeout(function(){ toast('Escolha uma senha nova só sua.'); trocarSenha(true); },300); }
   }).catch(function(){ document.getElementById('bEntrar').disabled=false; err.textContent='Este navegador não permite o login. Use o Chrome, Edge ou Firefox atualizado.'; });
@@ -2286,19 +2748,25 @@ document.getElementById('bCriarUsuario').onclick=function(){
   if(masp.length<5){ box.innerHTML='<div class="msg er">Informe o MASP (só números).</div>'; return; }
   if(perfil!=='admin' && !document.getElementById('uAcF').checked && !document.getElementById('uAcE').checked){ box.innerHTML='<div class="msg er">Marque pelo menos um acesso.</div>'; return; }
   if(!nome){ box.innerHTML='<div class="msg er">Informe o nome.</div>'; return; }
-  if(senha.length<6){ box.innerHTML='<div class="msg er">A senha inicial precisa ter pelo menos 6 caracteres.</div>'; return; }
+  if(!senha) senha=masp;
+  if(senha.length<5){ box.innerHTML='<div class="msg er">A senha inicial precisa ter pelo menos 5 caracteres.</div>'; return; }
   if(contaDe(masp)){ box.innerHTML='<div class="msg er">Já existe um usuário com esse MASP.</div>'; return; }
   var s=novoSalt();
   gerarHash(masp,senha,s).then(function(hx){
-    usuarios()[masp]={masp:masp,nome:nome,perfil:perfil,acesso:{funcional:document.getElementById('uAcF').checked,escolar:document.getElementById('uAcE').checked},salt:s,hash:hx,trocar:true,criadoPor:USR.masp,criadoEm:new Date().toISOString()}; salvar();
+    usuarios()[masp]={masp:masp,nome:nome,perfil:perfil,acesso:{funcional:document.getElementById('uAcF').checked,escolar:document.getElementById('uAcE').checked},salt:s,hash:hx,trocar:senha!==masp,criadoPor:USR.masp,criadoEm:new Date().toISOString()}; salvar();
     ['uMasp','uNome','uSenha'].forEach(function(id){document.getElementById(id).value='';});
-    box.innerHTML='<div class="msg ok">Usuário '+esc(nome)+' criado. No primeiro acesso ele(a) escolhe uma senha nova.</div>'; montarUsuarios();
+    box.innerHTML='<div class="msg ok">Usuário '+esc(nome)+' criado'+(senha===masp?' (senha = MASP).':'. No primeiro acesso ele(a) escolhe uma senha nova.')+' O nome já aparece na tela de entrada deste aparelho.</div>'; montarUsuarios();
   });
 };
 
 carregar(); atualizarDatalist(); marcaEscola();
+document.getElementById('bOutro').onclick=function(){ document.getElementById('passoNome').style.display='none'; document.getElementById('passoSenha').style.display=''; document.getElementById('quemEntra').innerHTML=''; document.getElementById('lblMasp').style.display=''; document.getElementById('lMasp').value=''; document.getElementById('lMasp').focus(); };
 (function(){ var s=null; try{ s=JSON.parse(sessionStorage.getItem('secretariaSessao')||'null'); }catch(e){}
   var u=s&&contaDe(s.masp); if(u&&!u.inativo&&Date.now()-s.t<30*60*1000) entrarComo(u); else bloquear(''); })();
+carregarCompartilhado().then(function(){
+  if(!USR){ montarListaLogin(); var s=null; try{ s=JSON.parse(sessionStorage.getItem('secretariaSessao')||'null'); }catch(e){} var u=s&&contaDe(s.masp); if(u&&!u.inativo&&Date.now()-s.t<30*60*1000) entrarComo(u); return; }
+  var on=document.querySelector('.tab.on'); if(on&&['tabInicio','tabAgenda','tabHorarios'].indexOf(on.id)>=0) abrirAba(on.id);
+});
 </script>
 <script>
 if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
