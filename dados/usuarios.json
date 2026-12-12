@@ -1,1 +1,58 @@
-{"usuarios":[]}
+{
+ "usuarios": [
+  {
+   "masp": "equipe-emeralda",
+   "nome": "EMERALDA",
+   "perfil": "usuario",
+   "acesso": {
+    "funcional": true,
+    "escolar": true
+   }
+  },
+  {
+   "masp": "equipe-claudia",
+   "nome": "CLAUDIA",
+   "perfil": "usuario",
+   "acesso": {
+    "funcional": true,
+    "escolar": true
+   }
+  },
+  {
+   "masp": "equipe-jaqueline",
+   "nome": "JAQUELINE",
+   "perfil": "usuario",
+   "acesso": {
+    "funcional": true,
+    "escolar": true
+   }
+  },
+  {
+   "masp": "equipe-wanderson",
+   "nome": "WANDERSON",
+   "perfil": "usuario",
+   "acesso": {
+    "funcional": true,
+    "escolar": true
+   }
+  },
+  {
+   "masp": "equipe-kamilla",
+   "nome": "KAMILLA",
+   "perfil": "usuario",
+   "acesso": {
+    "funcional": true,
+    "escolar": true
+   }
+  },
+  {
+   "masp": "equipe-flavia",
+   "nome": "FLAVIA",
+   "perfil": "usuario",
+   "acesso": {
+    "funcional": true,
+    "escolar": true
+   }
+  }
+ ]
+}
