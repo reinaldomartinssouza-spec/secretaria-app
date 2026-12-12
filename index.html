@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#16385c">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Secretaria · Guias de Ocorrência e Contagem de Tempo</title>
+<title>Secretaria</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -237,6 +237,8 @@
   body{background:var(--fundo);font-size:15px}
   aside.side{position:fixed;left:0;top:0;bottom:0;width:226px;background:#16385c;color:#fff;display:flex;flex-direction:column;z-index:10}
   aside.side .marca{display:flex;gap:10px;align-items:center;padding:18px 16px 14px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .logo.coroa{background:#16385c!important;display:grid;place-items:center}
+  aside.side .marca .logo.coroa{background:#0f2a47!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
   aside.side .marca .logo{width:36px;height:36px;border-radius:10px;background:#fff;color:#16385c;display:grid;place-items:center;font-weight:800;font-size:18px}
   aside.side .marca b{display:block;font-size:15px}
   aside.side .marca span{display:block;font-size:11px;color:#a9c2dc;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -342,7 +344,7 @@
 <body class="bloqueado">
 <div id="telaLogin">
   <form class="cx" id="formLogin" autocomplete="on">
-    <div class="logo">S</div>
+    <div class="logo coroa"><svg viewBox="0 0 100 100" width="70%" height="70%" aria-hidden="true"><path d="M22 62 L18 32 L36 47 L50 24 L64 47 L82 32 L78 62 Z" fill="#f2c14e"/><circle cx="18" cy="30" r="4.5" fill="#f2c14e"/><circle cx="50" cy="22" r="4.5" fill="#f2c14e"/><circle cx="82" cy="30" r="4.5" fill="#f2c14e"/><rect x="22" y="62" width="56" height="10" rx="2" fill="#f2c14e"/><circle cx="36" cy="67" r="3" fill="#1d6fd1"/><circle cx="50" cy="67" r="3" fill="#c0392b"/><circle cx="64" cy="67" r="3" fill="#1d6fd1"/></svg></div>
     <h1>Secretaria</h1>
     <p class="sub" id="loginEscola">Secretaria escolar</p>
     <div id="passoNome"><p class="pergunta">Quem está entrando?</p><div id="listaLogin" class="lista-pessoas"></div><button type="button" class="link" id="bOutro">Não estou na lista</button></div>
@@ -357,7 +359,7 @@
   </form>
 </div>
 <aside class="side">
-  <div class="marca"><div class="logo">S</div><div><b>Secretaria</b><span id="marcaEscola">E. E. PRINCESA ISABEL</span></div></div>
+  <div class="marca"><div class="logo coroa"><svg viewBox="0 0 100 100" width="70%" height="70%" aria-hidden="true"><path d="M22 62 L18 32 L36 47 L50 24 L64 47 L82 32 L78 62 Z" fill="#f2c14e"/><circle cx="18" cy="30" r="4.5" fill="#f2c14e"/><circle cx="50" cy="22" r="4.5" fill="#f2c14e"/><circle cx="82" cy="30" r="4.5" fill="#f2c14e"/><rect x="22" y="62" width="56" height="10" rx="2" fill="#f2c14e"/><circle cx="36" cy="67" r="3" fill="#1d6fd1"/><circle cx="50" cy="67" r="3" fill="#c0392b"/><circle cx="64" cy="67" r="3" fill="#1d6fd1"/></svg></div><div><b>Secretaria</b><span id="marcaEscola">E. E. PRINCESA ISABEL</span></div></div>
   <div class="areas" id="areas"><button data-area="funcional" class="on">Vida funcional</button><button data-area="escolar">Vida escolar</button></div>
   <nav class="tabs">
     <button data-tab="tabInicio" class="on"><i>🏠</i><span>Início</span></button>
