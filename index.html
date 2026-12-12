@@ -119,6 +119,19 @@
   #acBox div span{font-size:11.5px;color:#5b6876}
   #acBox div.on{background:#e8f0f8}
   #acBox div.dica{cursor:default;color:#5b6876;font-size:12.5px}
+  /* ====== login ====== */
+  #telaLogin{position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#16385c,#1d6fd1);display:grid;place-items:center;padding:16px}
+  #telaLogin .cx{background:#fff;border-radius:18px;padding:30px 28px;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  #telaLogin .logo{width:52px;height:52px;border-radius:14px;background:#16385c;color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px;margin:0 auto 10px}
+  #telaLogin h1{text-align:center;font-size:21px;margin:0;color:#16385c}
+  #telaLogin p.sub{text-align:center;color:#5b6876;font-size:13.5px;margin:4px 0 20px}
+  #telaLogin label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#5b6876;margin-bottom:12px}
+  #telaLogin input{font-size:17px;padding:11px 13px}
+  #telaLogin button{width:100%;padding:12px;font-size:16px;margin-top:6px}
+  #telaLogin .erro{color:#b3261e;font-size:13.5px;min-height:18px;text-align:center;margin-top:8px}
+  body.bloqueado aside.side,body.bloqueado main{visibility:hidden}
+  .usuario-chip{font-size:12.5px;color:#d5e3f1;padding:2px 4px 6px;line-height:1.35}
+  .usuario-chip b{color:#fff;display:block;font-size:13.5px}
   /* ====== visual novo ====== */
   :root{--az:#1d4f80;--az2:#eaf2fb;--bd:#dfe5ec;--fundo:#f4f6f9}
   body{background:var(--fundo);font-size:15px}
@@ -224,7 +237,18 @@
   .pasta-dir .it small{color:var(--mut)}
 </style>
 </head>
-<body>
+<body class="bloqueado">
+<div id="telaLogin">
+  <form class="cx" id="formLogin" autocomplete="on">
+    <div class="logo">S</div>
+    <h1>Secretaria</h1>
+    <p class="sub" id="loginEscola">Entre com seu MASP e senha</p>
+    <label>MASP<input id="lMasp" inputmode="numeric" autocomplete="username" required></label>
+    <label>Senha<input id="lSenha" type="password" autocomplete="current-password" required></label>
+    <button class="pri" type="submit" id="bEntrar">Entrar</button>
+    <div class="erro" id="lErro"></div>
+  </form>
+</div>
 <aside class="side">
   <div class="marca"><div class="logo">S</div><div><b>Secretaria</b><span id="marcaEscola">E. E. PRINCESA ISABEL</span></div></div>
   <nav class="tabs">
@@ -235,8 +259,12 @@
     <button data-tab="tabServidores"><i>👥</i><span>Servidores</span></button>
     <button data-tab="tabPasta"><i>📁</i><span>Pasta</span></button>
     <button data-tab="tabEscola"><i>⚙️</i><span>Escola</span></button>
+    <button data-tab="tabUsuarios" id="navUsuarios" style="display:none"><i>🔐</i><span>Usuários</span></button>
   </nav>
   <div class="side-pe">
+    <div class="usuario-chip" id="chipUsuario"></div>
+    <button id="bMinhaSenha">🔑 Trocar minha senha</button>
+    <button id="bSair">🚪 Sair</button>
     <button id="bBackup" title="Baixar cópia de todos os dados">💾 Fazer backup</button>
     <button id="bRestaurar" title="Restaurar uma cópia">↺ Restaurar backup</button>
     <input type="file" id="fRestaurar" accept=".json" hidden>
@@ -376,6 +404,27 @@
   <section class="card print-area" id="cardVer" style="display:none">
     <div class="row-actions no-print" style="margin:0 0 10px"><b id="verTit" style="color:#1f4e79;margin-right:auto"></b><button class="az" id="bVerPrint">Imprimir / PDF</button><button id="bVerBaixar">⬇ Excel / Word</button><button id="bVerPdf">⬇ PDF</button><button id="bVerFechar">Fechar</button></div>
     <div class="preview-wrap" id="prevPasta"></div>
+  </section>
+</div>
+
+<!-- ================= USUÁRIOS ================= -->
+<div class="tab" id="tabUsuarios">
+  <div class="titulo"><h1>Usuários</h1><p>Só o administrador vê esta tela e cria acessos.</p></div>
+  <section class="card">
+    <h2>Novo usuário</h2>
+    <div class="grid">
+      <label class="f">MASP<input id="uMasp" inputmode="numeric" autocomplete="off"></label>
+      <label class="f w2">Nome<input id="uNome" autocomplete="off"></label>
+      <label class="f">Senha inicial<input id="uSenha" type="text" autocomplete="off" placeholder="mínimo 6 caracteres"></label>
+      <label class="f">Perfil<select id="uPerfil"><option value="usuario">Usuário</option><option value="admin">Administrador</option></select></label>
+    </div>
+    <div class="acoes"><button class="pri" id="bCriarUsuario">+ Criar usuário</button></div>
+    <div id="uMsg"></div>
+  </section>
+  <section class="card">
+    <h2>Usuários cadastrados</h2>
+    <div style="overflow:auto"><table class="ed" id="tUsuarios"><thead><tr><th>MASP</th><th>Nome</th><th>Perfil</th><th>Situação</th><th></th></tr></thead><tbody></tbody></table></div>
+    <p class="hint" style="margin-top:10px">Os usuários ficam guardados neste aparelho, junto com os dados. Para levar para outro computador, use Fazer backup e Restaurar backup.</p>
   </section>
 </div>
 
@@ -743,6 +792,7 @@ function abrirAba(id){
   if(id==='tabEscola') montarEscola();
   if(id==='tabPasta') montarPasta();
   if(id==='tabInicio') montarInicio();
+  if(id==='tabUsuarios') montarUsuarios();
   if(id==='tabFicha') montarFicha();
   window.scrollTo(0,0);
 }
@@ -1781,14 +1831,111 @@ function marcaEscola(){ var el=document.getElementById('marcaEscola'); if(el) el
 
 /* ====== backup ====== */
 document.getElementById('bBackup').onclick=function(){ baixar(new Blob([JSON.stringify(DB,null,1)],{type:'application/json'}),'secretaria-backup-'+hoje()+'.json'); };
-document.getElementById('bRestaurar').onclick=function(){ document.getElementById('fRestaurar').click(); };
+document.getElementById('bRestaurar').onclick=function(){ if(!USR||USR.perfil!=='admin'){ toast('Só o administrador pode restaurar backup'); return; } document.getElementById('fRestaurar').click(); };
 document.getElementById('fRestaurar').onchange=function(e){
   var f=e.target.files[0]; if(!f) return; var r=new FileReader();
   r.onload=function(){ try{ var d=JSON.parse(r.result); if(!d.servidores||!d.guias) throw 0; if(!confirm('Substituir os dados deste aparelho pelo backup ('+Object.keys(d.servidores).length+' servidores, '+Object.keys(d.guias).length+' guias)?')) return; DB=Object.assign(dbVazio(),d); DB.escola=Object.assign(dbVazio().escola,d.escola||{}); DB.ui=DB.ui||{}; salvar(); abrirAba(DB.ui.aba||'tabServidores'); toast('Backup restaurado'); }catch(err){ toast('Arquivo de backup inválido'); } e.target.value=''; };
   r.readAsText(f);
 };
 
-carregar(); atualizarDatalist(); marcaEscola(); abrirAba('tabInicio');
+/* ====== LOGIN ====== */
+var ADMIN={masp:'13539234',nome:'ADMINISTRADOR',perfil:'admin',salt:'e5112bd7172268e9ed7d9769453b7e32',hash:'9c5f71458b45278290eb2060c2c1bb31eb1a18c65b0d24ad438dfea75cb2fc99',fixo:true};
+var USR=null, ITER=210000;
+function hexDe(buf){ return Array.from(new Uint8Array(buf)).map(function(b){return ('0'+b.toString(16)).slice(-2);}).join(''); }
+function bytesDe(hex){ var u=new Uint8Array(hex.length/2); for(var i=0;i<u.length;i++) u[i]=parseInt(hex.substr(i*2,2),16); return u; }
+function gerarHash(masp,senha,saltHex){
+  if(!(window.crypto&&crypto.subtle)) return Promise.reject(new Error('sem-crypto'));
+  return crypto.subtle.importKey('raw',new TextEncoder().encode(masp+':'+senha),'PBKDF2',false,['deriveBits'])
+    .then(function(k){ return crypto.subtle.deriveBits({name:'PBKDF2',salt:bytesDe(saltHex),iterations:ITER,hash:'SHA-256'},k,256); }).then(hexDe);
+}
+function novoSalt(){ var u=new Uint8Array(16); crypto.getRandomValues(u); return hexDe(u); }
+function soDig(m){ return String(m||'').replace(/\D/g,''); }
+function usuarios(){ DB.usuarios=DB.usuarios||{}; return DB.usuarios; }
+function contaDe(masp){ masp=soDig(masp); var u=usuarios()[masp]; if(u) return u; if(masp===ADMIN.masp) return ADMIN; return null; }
+function entrarComo(u){
+  USR={masp:u.masp,nome:u.nome,perfil:u.perfil}; try{ sessionStorage.setItem('secretariaSessao',JSON.stringify({masp:u.masp,t:Date.now()})); }catch(e){}
+  document.body.classList.remove('bloqueado'); document.getElementById('telaLogin').style.display='none';
+  document.getElementById('navUsuarios').style.display=USR.perfil==='admin'?'':'none';
+  document.getElementById('bRestaurar').style.display=USR.perfil==='admin'?'':'none';
+  document.getElementById('chipUsuario').innerHTML='<b>👤 '+esc(u.nome||'')+'</b>MASP '+esc(u.masp)+(u.perfil==='admin'?' · administrador':'');
+  abrirAba('tabInicio'); toqueAtividade();
+}
+function bloquear(msg){
+  USR=null; try{ sessionStorage.removeItem('secretariaSessao'); }catch(e){}
+  document.body.classList.add('bloqueado'); var t=document.getElementById('telaLogin'); t.style.display='grid';
+  document.getElementById('lSenha').value=''; document.getElementById('lErro').textContent=msg||'';
+  document.getElementById('loginEscola').textContent=(DB.escola.nome||'Entre com seu MASP e senha');
+  setTimeout(function(){ var m=document.getElementById('lMasp'); (m.value?document.getElementById('lSenha'):m).focus(); },50);
+}
+document.getElementById('formLogin').addEventListener('submit',function(e){
+  e.preventDefault(); var masp=soDig(document.getElementById('lMasp').value), senha=document.getElementById('lSenha').value, err=document.getElementById('lErro');
+  var u=contaDe(masp); if(!u||u.inativo){ err.textContent='MASP ou senha incorretos.'; return; }
+  document.getElementById('bEntrar').disabled=true; err.textContent='Conferindo…';
+  gerarHash(u.masp,senha,u.salt).then(function(hx){
+    document.getElementById('bEntrar').disabled=false;
+    if(hx!==u.hash){ err.textContent='MASP ou senha incorretos.'; return; }
+    err.textContent=''; entrarComo(u);
+    if(u.trocar){ setTimeout(function(){ toast('Escolha uma senha nova só sua.'); trocarSenha(true); },300); }
+  }).catch(function(){ document.getElementById('bEntrar').disabled=false; err.textContent='Este navegador não permite o login. Use o Chrome, Edge ou Firefox atualizado.'; });
+});
+document.getElementById('bSair').onclick=function(){ bloquear('Você saiu.'); };
+var _ultimo=Date.now();
+function toqueAtividade(){ _ultimo=Date.now(); try{ if(USR) sessionStorage.setItem('secretariaSessao',JSON.stringify({masp:USR.masp,t:_ultimo})); }catch(e){} }
+['click','keydown','touchstart'].forEach(function(ev){ document.addEventListener(ev,function(){ if(USR) toqueAtividade(); },{passive:true}); });
+setInterval(function(){ if(USR && Date.now()-_ultimo>30*60*1000) bloquear('Sessão encerrada após 30 minutos sem uso.'); },30000);
+function trocarSenha(obrigatoria){
+  if(!USR) return;
+  var atual=obrigatoria?null:prompt('Senha atual:'); if(!obrigatoria && atual==null) return;
+  var nova=prompt('Nova senha (mínimo 6 caracteres):'); if(nova==null) return;
+  if(nova.length<6){ alert('A senha precisa ter pelo menos 6 caracteres.'); return; }
+  var conf=prompt('Repita a nova senha:'); if(conf!==nova){ alert('As senhas não conferem.'); return; }
+  var u=contaDe(USR.masp);
+  var passo=obrigatoria?Promise.resolve(u.hash):gerarHash(u.masp,atual,u.salt);
+  passo.then(function(hx){
+    if(hx!==u.hash){ alert('Senha atual incorreta.'); return; }
+    var s=novoSalt(); return gerarHash(u.masp,nova,s).then(function(nh){
+      var reg=Object.assign({},u,{salt:s,hash:nh}); delete reg.trocar; delete reg.fixo;
+      usuarios()[u.masp]=reg; salvar(); toast('Senha trocada');
+    });
+  });
+}
+document.getElementById('bMinhaSenha').onclick=function(){ trocarSenha(false); };
+function montarUsuarios(){
+  if(!USR||USR.perfil!=='admin'){ abrirAba('tabInicio'); return; }
+  var l=[contaDe(ADMIN.masp)].concat(Object.keys(usuarios()).filter(function(k){return k!==ADMIN.masp;}).map(function(k){return usuarios()[k];}));
+  var tb=document.querySelector('#tUsuarios tbody'); tb.innerHTML='';
+  l.forEach(function(u){
+    var tr=document.createElement('tr'), principal=u.masp===ADMIN.masp;
+    tr.innerHTML='<td>'+esc(u.masp)+'</td><td>'+esc(u.nome)+(principal?' <span class="tag">principal</span>':'')+'</td><td>'+(u.perfil==='admin'?'Administrador':'Usuário')+'</td><td>'+(u.inativo?'<span style="color:#b3261e">bloqueado</span>':'ativo')+(u.trocar?' · <small>vai trocar a senha</small>':'')+'</td>'+
+      '<td style="white-space:nowrap">'+(principal?'':'<button class="mini" data-a="senha">Nova senha</button> <button class="mini" data-a="ativo">'+(u.inativo?'Desbloquear':'Bloquear')+'</button> <button class="mini del" data-a="del">Excluir</button>')+'</td>';
+    tr.querySelectorAll('[data-a]').forEach(function(b){ b.onclick=function(){
+      var a=b.dataset.a;
+      if(a==='del'){ if(!confirm('Excluir o acesso de '+u.nome+'?')) return; delete usuarios()[u.masp]; salvar(); montarUsuarios(); }
+      if(a==='ativo'){ u.inativo=!u.inativo; salvar(); montarUsuarios(); }
+      if(a==='senha'){ var ns=prompt('Senha provisória para '+u.nome+' (mínimo 6 caracteres). No próximo acesso ele(a) escolhe uma nova:'); if(!ns) return; if(ns.length<6){ alert('Mínimo 6 caracteres.'); return; }
+        var s=novoSalt(); gerarHash(u.masp,ns,s).then(function(nh){ u.salt=s; u.hash=nh; u.trocar=true; salvar(); montarUsuarios(); toast('Senha provisória definida'); }); }
+    }; });
+    tb.appendChild(tr);
+  });
+}
+document.getElementById('bCriarUsuario').onclick=function(){
+  if(!USR||USR.perfil!=='admin') return;
+  var masp=soDig(document.getElementById('uMasp').value), nome=document.getElementById('uNome').value.trim().toUpperCase(), senha=document.getElementById('uSenha').value, perfil=document.getElementById('uPerfil').value, box=document.getElementById('uMsg');
+  if(masp.length<5){ box.innerHTML='<div class="msg er">Informe o MASP (só números).</div>'; return; }
+  if(!nome){ box.innerHTML='<div class="msg er">Informe o nome.</div>'; return; }
+  if(senha.length<6){ box.innerHTML='<div class="msg er">A senha inicial precisa ter pelo menos 6 caracteres.</div>'; return; }
+  if(contaDe(masp)){ box.innerHTML='<div class="msg er">Já existe um usuário com esse MASP.</div>'; return; }
+  var s=novoSalt();
+  gerarHash(masp,senha,s).then(function(hx){
+    usuarios()[masp]={masp:masp,nome:nome,perfil:perfil,salt:s,hash:hx,trocar:true,criadoPor:USR.masp,criadoEm:new Date().toISOString()}; salvar();
+    ['uMasp','uNome','uSenha'].forEach(function(id){document.getElementById(id).value='';});
+    box.innerHTML='<div class="msg ok">Usuário '+esc(nome)+' criado. No primeiro acesso ele(a) escolhe uma senha nova.</div>'; montarUsuarios();
+  });
+};
+
+carregar(); atualizarDatalist(); marcaEscola();
+(function(){ var s=null; try{ s=JSON.parse(sessionStorage.getItem('secretariaSessao')||'null'); }catch(e){}
+  var u=s&&contaDe(s.masp); if(u&&!u.inativo&&Date.now()-s.t<30*60*1000) entrarComo(u); else bloquear(''); })();
 </script>
 <script>
 if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
