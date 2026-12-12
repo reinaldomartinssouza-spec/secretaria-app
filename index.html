@@ -635,7 +635,7 @@
     <div class="grid">
       <label class="f">MASP<input id="uMasp" inputmode="numeric" autocomplete="off"></label>
       <label class="f w2">Nome<input id="uNome" autocomplete="off"></label>
-      <label class="f">Senha inicial<input id="uSenha" type="text" autocomplete="off" placeholder="em branco = o próprio MASP"></label>
+      <label class="f" id="lblUSenha" style="display:none">Senha do administrador<input id="uSenha" type="text" autocomplete="off" placeholder="mínimo 6 caracteres"></label>
       <label class="f">Perfil<select id="uPerfil"><option value="usuario">Usuário</option><option value="admin">Administrador</option></select></label>
       <div class="f w2" style="gap:6px">Acesso<label class="chk"><input type="checkbox" id="uAcF" checked> Vida funcional</label><label class="chk"><input type="checkbox" id="uAcE" checked> Vida escolar</label></div>
     </div>
@@ -645,7 +645,7 @@
   <section class="card">
     <h2>Usuários cadastrados</h2>
     <div style="overflow:auto"><table class="ed" id="tUsuarios"><thead><tr><th>MASP</th><th>Nome</th><th>Perfil</th><th>Acesso</th><th>Situação</th><th></th></tr></thead><tbody></tbody></table></div>
-    <p class="hint" style="margin-top:10px">Os usuários ficam guardados neste aparelho, junto com os dados. Para levar para outro computador, use Fazer backup e Restaurar backup.</p>
+    <p class="hint" style="margin-top:10px">Usuários entram só tocando no nome, sem senha. Apenas administradores usam senha. Os usuários ficam guardados neste aparelho, junto com os dados. Para levar para outro computador, use Fazer backup e Restaurar backup.</p>
   </section>
 </div>
 
@@ -2380,6 +2380,7 @@ function montarListaLogin(){
 }
 function escolherPessoa(masp){
   var u=contaDe(masp); if(!u) return;
+  if(u.perfil!=='admin'){ document.getElementById('lErro').textContent=''; entrarComo(u); return; }
   document.getElementById('lMasp').value=masp;
   document.getElementById('passoNome').style.display='none'; document.getElementById('passoSenha').style.display='';
   var n=masp===ADMIN.masp?'Reinaldo':primeiroNome(u.nome);
@@ -2677,6 +2678,7 @@ function entrarComo(u){
   document.body.classList.remove('bloqueado'); document.getElementById('telaLogin').style.display='none';
   document.getElementById('navUsuarios').style.display=USR.perfil==='admin'?'':'none';
   document.getElementById('bRestaurar').style.display=USR.perfil==='admin'?'':'none';
+  document.getElementById('bMinhaSenha').style.display=USR.perfil==='admin'?'':'none';
   document.getElementById('chipUsuario').innerHTML='<b>👤 '+esc(u.nome||'')+'</b>MASP '+esc(u.masp)+(u.perfil==='admin'?' · administrador':'');
   var area=(DB.ui.area&&temAcesso(USR,DB.ui.area))?DB.ui.area:(temAcesso(USR,'funcional')?'funcional':'escolar'); trocarArea(area,true); toqueAtividade();
   setTimeout(mostrarBoasVindas,250);
@@ -2692,13 +2694,14 @@ function bloquear(msg){
 document.getElementById('formLogin').addEventListener('submit',function(e){
   e.preventDefault(); var masp=soDig(document.getElementById('lMasp').value), senha=document.getElementById('lSenha').value, err=document.getElementById('lErro');
   if(!masp){ err.textContent='Escolha quem está entrando.'; return; }
-  var u=contaDe(masp); if(!u||u.inativo){ err.textContent='MASP ou senha incorretos.'; return; }
+  var u=contaDe(masp); if(!u||u.inativo){ err.textContent='MASP não encontrado.'; return; }
+  if(u.perfil!=='admin'){ err.textContent=''; entrarComo(u); return; }
   document.getElementById('bEntrar').disabled=true; err.textContent='Conferindo…';
   gerarHash(u.masp,senha,u.salt).then(function(hx){
     document.getElementById('bEntrar').disabled=false;
     if(hx!==u.hash){ err.textContent='Senha incorreta.'; document.getElementById('lSenha').select(); return; }
     err.textContent=''; entrarComo(u);
-    if(u.trocar){ setTimeout(function(){ toast('Escolha uma senha nova só sua.'); trocarSenha(true); },300); }
+
   }).catch(function(){ document.getElementById('bEntrar').disabled=false; err.textContent='Este navegador não permite o login. Use o Chrome, Edge ou Firefox atualizado.'; });
 });
 document.getElementById('bSair').onclick=function(){ bloquear('Você saiu.'); };
@@ -2730,7 +2733,7 @@ function montarUsuarios(){
   l.forEach(function(u){
     var tr=document.createElement('tr'), principal=u.masp===ADMIN.masp;
     tr.innerHTML='<td>'+esc(u.masp)+'</td><td>'+esc(u.nome)+(principal?' <span class="tag">principal</span>':'')+'</td><td>'+(u.perfil==='admin'?'Administrador':'Usuário')+'</td><td>'+(u.perfil==='admin'?'tudo':[(temAcesso(u,'funcional')?'funcional':''),(temAcesso(u,'escolar')?'escolar':'')].filter(Boolean).join(' + ')||'nenhum')+(principal||u.perfil==='admin'?'':' <button class="mini" data-a="acesso">mudar</button>')+'</td><td>'+(u.inativo?'<span style="color:#b3261e">bloqueado</span>':'ativo')+(u.trocar?' · <small>vai trocar a senha</small>':'')+'</td>'+
-      '<td style="white-space:nowrap">'+(principal?'':'<button class="mini" data-a="senha">Nova senha</button> <button class="mini" data-a="ativo">'+(u.inativo?'Desbloquear':'Bloquear')+'</button> <button class="mini del" data-a="del">Excluir</button>')+'</td>';
+      '<td style="white-space:nowrap">'+(principal?'':(u.perfil==='admin'?'<button class="mini" data-a="senha">Nova senha</button> ':'')+'<button class="mini" data-a="ativo">'+(u.inativo?'Desbloquear':'Bloquear')+'</button> <button class="mini del" data-a="del">Excluir</button>')+'</td>';
     tr.querySelectorAll('[data-a]').forEach(function(b){ b.onclick=function(){
       var a=b.dataset.a;
       if(a==='del'){ if(!confirm('Excluir o acesso de '+u.nome+'?')) return; delete usuarios()[u.masp]; salvar(); montarUsuarios(); }
@@ -2742,20 +2745,21 @@ function montarUsuarios(){
     tb.appendChild(tr);
   });
 }
+document.getElementById('uPerfil').onchange=function(e){ document.getElementById('lblUSenha').style.display=e.target.value==='admin'?'':'none'; };
 document.getElementById('bCriarUsuario').onclick=function(){
   if(!USR||USR.perfil!=='admin') return;
   var masp=soDig(document.getElementById('uMasp').value), nome=document.getElementById('uNome').value.trim().toUpperCase(), senha=document.getElementById('uSenha').value, perfil=document.getElementById('uPerfil').value, box=document.getElementById('uMsg');
   if(masp.length<5){ box.innerHTML='<div class="msg er">Informe o MASP (só números).</div>'; return; }
   if(perfil!=='admin' && !document.getElementById('uAcF').checked && !document.getElementById('uAcE').checked){ box.innerHTML='<div class="msg er">Marque pelo menos um acesso.</div>'; return; }
   if(!nome){ box.innerHTML='<div class="msg er">Informe o nome.</div>'; return; }
+  if(perfil==='admin' && senha.length<6){ box.innerHTML='<div class="msg er">Administrador precisa de uma senha com pelo menos 6 caracteres.</div>'; return; }
   if(!senha) senha=masp;
-  if(senha.length<5){ box.innerHTML='<div class="msg er">A senha inicial precisa ter pelo menos 5 caracteres.</div>'; return; }
   if(contaDe(masp)){ box.innerHTML='<div class="msg er">Já existe um usuário com esse MASP.</div>'; return; }
   var s=novoSalt();
   gerarHash(masp,senha,s).then(function(hx){
-    usuarios()[masp]={masp:masp,nome:nome,perfil:perfil,acesso:{funcional:document.getElementById('uAcF').checked,escolar:document.getElementById('uAcE').checked},salt:s,hash:hx,trocar:senha!==masp,criadoPor:USR.masp,criadoEm:new Date().toISOString()}; salvar();
+    usuarios()[masp]={masp:masp,nome:nome,perfil:perfil,acesso:{funcional:document.getElementById('uAcF').checked,escolar:document.getElementById('uAcE').checked},salt:s,hash:hx,trocar:false,criadoPor:USR.masp,criadoEm:new Date().toISOString()}; salvar();
     ['uMasp','uNome','uSenha'].forEach(function(id){document.getElementById(id).value='';});
-    box.innerHTML='<div class="msg ok">Usuário '+esc(nome)+' criado'+(senha===masp?' (senha = MASP).':'. No primeiro acesso ele(a) escolhe uma senha nova.')+' O nome já aparece na tela de entrada deste aparelho.</div>'; montarUsuarios();
+    box.innerHTML='<div class="msg ok">Usuário '+esc(nome)+' criado. O nome já aparece na tela de entrada deste aparelho'+(perfil==='admin'?' (entra com senha).':' (entra sem senha).')+'</div>'; montarUsuarios();
   });
 };
 
