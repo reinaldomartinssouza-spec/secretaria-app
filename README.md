@@ -1,2 +1,9 @@
-# secretaria-app
-App da secretaria - EE Princesa Isabel (guias de ocorrência, contagem de tempo, ficha funcional)
+# Secretaria – EE Princesa Isabel
+
+App da secretaria escolar: **Guias de Ocorrência** mensais (modelo da SRE), **Certidão de Contagem de Tempo** (modelo SEE/MG), **Ficha Funcional**, cadastro de servidores e pasta de documentos emitidos.
+
+**Abrir o app:** https://reinaldomartinssouza-spec.github.io/secretaria-app/
+
+- Funciona no computador e no celular; pode ser instalado ("Instalar app" no Chrome / "Adicionar à tela inicial").
+- Os dados (servidores, guias, contagens) ficam **somente no navegador de cada aparelho** — nada é enviado para este repositório. Use **Fazer backup / Restaurar backup** para levar os dados de um aparelho para outro.
+- Exporta a certidão em Excel (.xlsx) e a guia em Word (.docx), prontos para o LibreOffice, além de PDF.
