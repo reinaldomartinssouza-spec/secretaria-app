@@ -2331,14 +2331,15 @@ document.getElementById('fLogo').onchange=function(e){
 };
 
 /* ====== DADOS COMPARTILHADOS (publicados no app para todos) ====== */
-var COMP={agenda:[],horarios:null,usuarios:[],carregado:false};
+var EQUIPE_PADRAO=[{"masp": "equipe-emeralda", "nome": "EMERALDA", "perfil": "usuario", "acesso": {"funcional": true, "escolar": true}}, {"masp": "equipe-claudia", "nome": "CLÁUDIA", "perfil": "usuario", "acesso": {"funcional": true, "escolar": true}}, {"masp": "equipe-jaqueline", "nome": "JAQUELINE", "perfil": "usuario", "acesso": {"funcional": true, "escolar": true}}, {"masp": "equipe-wanderson", "nome": "WANDERSON", "perfil": "usuario", "acesso": {"funcional": true, "escolar": true}}, {"masp": "equipe-kamilla", "nome": "KAMILLA", "perfil": "usuario", "acesso": {"funcional": true, "escolar": true}}, {"masp": "equipe-flavia", "nome": "FLÁVIA", "perfil": "usuario", "acesso": {"funcional": true, "escolar": true}}];
+var COMP={agenda:[],horarios:null,usuarios:EQUIPE_PADRAO.slice(),carregado:false};
 function carregarCompartilhado(){
   if(location.protocol.indexOf('http')!==0){ COMP.carregado=true; return Promise.resolve(); }
   var pega=function(u){ return fetch(u,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); };
   return Promise.all([pega('dados/agenda.json'),pega('dados/horarios.json'),pega('dados/usuarios.json')]).then(function(r){
     if(r[0]&&r[0].eventos) COMP.agenda=r[0].eventos;
     if(r[1]&&r[1].aulas&&r[1].aulas.length) COMP.horarios=r[1];
-    if(r[2]&&r[2].usuarios) COMP.usuarios=r[2].usuarios;
+    if(r[2]&&r[2].usuarios&&r[2].usuarios.length) COMP.usuarios=r[2].usuarios;
     COMP.carregado=true;
   });
 }
