@@ -313,6 +313,12 @@
   .pgp .hist td{height:5.2mm;font-size:5.6pt;white-space:normal;line-height:1.05}
   .pgp input.fe{border:0;width:100%;font:inherit;text-align:center;background:transparent;padding:0;margin:0;outline:none;color:#000;height:100%}
   .pgp input.fe:focus{background:#fff6cc}
+  .soma-drop{border:2px dashed #9fb3c8;border-radius:12px;padding:22px;text-align:center;cursor:pointer;margin:12px 0 6px;background:#f6f9fc;display:flex;flex-direction:column;gap:4px}
+  .soma-drop.on,.soma-drop:hover{border-color:#1d6fd1;background:#eaf2fc}
+  .soma-drop span{color:#5b6876;font-size:13px}
+  .soma-t{width:100%;border-collapse:collapse;font-size:13px}.soma-t th,.soma-t td{border:1px solid #9aa7b4;padding:5px 7px;text-align:left;vertical-align:top}
+  .soma-t th{background:#eef2f6}.soma-t tr.par td{background:#fff8e1}.soma-t tfoot td{background:#eef2f6;font-weight:600}
+  @media print{.soma-t tr.par td{background:#fff}}
   @media print{
     body{background:#fff}
     aside.side,.titulo,details.mais,.no-print,.toast,.tab section.card:not(.print-area){display:none!important}
@@ -371,6 +377,7 @@
     <button data-area="funcional" data-tab="tabContagem"><i>⏱️</i><span>Contagem de tempo</span></button>
     <button data-area="funcional" data-tab="tabFicha"><i>📇</i><span>Ficha funcional</span></button>
     <button data-area="funcional" data-tab="tabServidores"><i>👥</i><span>Servidores</span></button>
+    <button data-area="funcional" data-tab="tabSoma"><i>➕</i><span>Soma de tempo</span></button>
     <button data-area="funcional" data-tab="tabPasta"><i>📁</i><span>Pasta</span></button>
     <button data-area="escolar" data-tab="tabDocs"><i>📄</i><span>Documentos pendentes</span></button>
     <button data-area="escolar" data-tab="tabCartas"><i>✉️</i><span>Cartas de cobrança</span></button>
@@ -559,6 +566,30 @@
   </section>
   <div id="fichaCorpo"></div>
   <section class="card print-area"><h2 class="no-print">Ficha pronta <span style="font-weight:400;font-size:12.5px;color:#5b6876">· na frequência, digite por cima para ajustar (fica amarelo); apague para voltar ao cálculo</span></h2><div class="preview-wrap" id="prevFicha"></div></section>
+</div>
+
+<!-- ================= TEMPO DE OUTRAS ESCOLAS ================= -->
+<div class="tab" id="tabSoma">
+  <div class="titulo"><h1>Soma de tempo (outras certidões)</h1><p>Envie fotos ou PDF de contagens de tempo: o app lê o ano, os dias e a escola e soma o tempo total do servidor.</p></div>
+  <section class="card">
+    <div class="grid"><label class="f w2">Servidor<input id="sServ" list="dlServ" placeholder="Digite o nome ou o MASP (pode ser alguém fora do cadastro)" class="grande" autocomplete="off"></label></div>
+    <div class="soma-drop" id="sDrop">
+      <b>📎 Clique aqui ou arraste as certidões</b>
+      <span>Fotos (JPG, PNG) ou PDF · pode mandar várias de uma vez</span>
+      <input type="file" id="sArq" accept="image/*,application/pdf,.pdf" multiple hidden>
+    </div>
+    <div id="sStatus" class="hint"></div>
+    <p class="hint">Confira a tabela abaixo: a leitura de fotos pode errar um número. Corrija ou acrescente linhas à mão. <b>Tempo paralelo</b> (o mesmo ano em duas escolas) conta uma vez só: vale o ano com <b>mais dias</b>.</p>
+  </section>
+  <section class="card">
+    <h2>Lido das certidões <span class="tag" id="sN">0</span></h2>
+    <div style="overflow:auto"><table class="ed" id="sTab"><thead><tr><th style="min-width:260px">Escola</th><th>Ano</th><th>Dias trabalhados</th><th style="min-width:160px">Arquivo</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="row-actions"><button id="sAdd">+ Adicionar linha</button><button id="sLimpar">Limpar tudo deste servidor</button></div>
+  </section>
+  <section class="card print-area">
+    <div class="row-actions no-print" style="margin:0 0 10px"><b style="color:#1f4e79;margin-right:auto">Tempo total</b><button class="pri" id="sPrint">🖨️ Imprimir</button><button id="sXls">⬇ Excel</button></div>
+    <div id="sRes"></div>
+  </section>
 </div>
 
 <!-- ================= PASTA ================= -->
@@ -1020,6 +1051,7 @@ function abrirAba(id){
   if(id==='tabContagem') montarContagem();
   if(id==='tabEscola') montarEscola();
   if(id==='tabPasta') montarPasta();
+  if(id==='tabSoma' && window._somaTempo) window._somaTempo.montar();
   if(id==='tabInicio') montarInicio();
   if(id==='tabAgenda') montarAgenda();
   if(id==='tabHorarios') montarHorarios();
@@ -2779,6 +2811,169 @@ carregarCompartilhado().then(function(){
 </script>
 <script>
 if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+</script>
+<script>
+/* ====== SOMA DE TEMPO: lê certidões (foto/PDF), extrai ano, dias e escola e soma sem contar tempo paralelo duas vezes ====== */
+(function(){
+  var TESS='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+  function base(){ if(!DB.somaTempo) DB.somaTempo={}; return DB.somaTempo; }
+  function chave(){ return (document.getElementById('sServ').value||'').trim(); }
+  function linhas(){ var b=base(), k=chave(); if(!k) return null; if(!b[k]) b[k]=[]; return b[k]; }
+  function st(t){ document.getElementById('sStatus').innerHTML=t||''; }
+
+  /* ---------- leitura ---------- */
+  function carregaPdfjs(){ return window.pdfjsLib?Promise.resolve():loadScript(CDNJS+'pdf.js/3.11.174/pdf.min.js').then(function(){ pdfjsLib.GlobalWorkerOptions.workerSrc=CDNJS+'pdf.js/3.11.174/pdf.worker.min.js'; }); }
+  function carregaTess(){ return window.Tesseract?Promise.resolve():loadScript(TESS); }
+  function preparar(img){   // aumenta e deixa em preto e branco: a leitura de fotos melhora muito
+    return new Promise(function(ok){
+      function desenha(src,w,h){ var k=Math.max(1,Math.min(3,2600/w)), cv=document.createElement('canvas'); cv.width=Math.round(w*k); cv.height=Math.round(h*k);
+        var cx=cv.getContext('2d'); cx.imageSmoothingQuality='high'; cx.drawImage(src,0,0,cv.width,cv.height);
+        try{ var d=cx.getImageData(0,0,cv.width,cv.height), a=d.data; for(var i=0;i<a.length;i+=4){ var g=0.299*a[i]+0.587*a[i+1]+0.114*a[i+2]; g=g>165?255:(g<90?0:Math.round((g-90)*3.4)); a[i]=a[i+1]=a[i+2]=g; } cx.putImageData(d,0,0); }catch(e){}
+        ok(cv); }
+      if(img instanceof HTMLCanvasElement) return desenha(img,img.width,img.height);
+      var u=URL.createObjectURL(img), im=new Image(); im.onload=function(){ desenha(im,im.naturalWidth,im.naturalHeight); URL.revokeObjectURL(u); }; im.onerror=function(){ ok(img); }; im.src=u;
+    });
+  }
+  function ocr(img, rot){ return carregaTess().then(function(){ return preparar(img); }).then(function(img){ return Tesseract.recognize(img,'por',{logger:function(m){ if(m.status==='recognizing text') st('🔎 Lendo '+esc(rot)+'… '+Math.round(m.progress*100)+'%'); }}); }).then(function(r){ return r.data.text.split(/\n/).map(function(s){return s.replace(/\s+/g,' ').trim();}).filter(Boolean); }); }
+  function lerPdf(file){
+    return pdfLinhas(file).then(function(ls){
+      var txt=ls.join(' ');
+      if(/\d{4}/.test(txt) && txt.replace(/\s/g,'').length>80) return ls;           // PDF com texto
+      return carregaPdfjs().then(function(){ return file.arrayBuffer(); }).then(function(buf){ return pdfjsLib.getDocument({data:new Uint8Array(buf)}).promise; }).then(function(pdf){   // PDF escaneado: OCR página a página
+        var out=[], n=1;
+        function pag(){ if(n>pdf.numPages) return out; return pdf.getPage(n).then(function(pg){ var vp=pg.getViewport({scale:2.2}), cv=document.createElement('canvas'); cv.width=vp.width; cv.height=vp.height;
+          return pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise.then(function(){ return ocr(cv, file.name+' (pág. '+n+')'); }); }).then(function(ls2){ out=out.concat(ls2); n++; return pag(); }); }
+        return pag();
+      });
+    });
+  }
+  function ler(file){ return /pdf$/i.test(file.type)||/\.pdf$/i.test(file.name) ? lerPdf(file) : ocr(file, file.name); }
+
+  /* ---------- interpretação ---------- */
+  function acharEscola(ls){
+    var t=ls.join(' \n ').replace(/\bE\s*[.,]\s*E\s*[.,]/g,'E. E.');
+    var NOME="[A-Za-zÀ-ú0-9][A-Za-zÀ-ú0-9 .'ºª-]{2,70}";
+    var m=t.match(new RegExp("dias,?\\s+na\\s+((?:E\\. E\\.|ESCOLA ESTADUAL|E\\.\\s?M\\.|ESCOLA MUNICIPAL|ESCOLA)\\s*"+NOME+")","i"))
+       || t.match(new RegExp("((?:E\\. E\\.|ESCOLA ESTADUAL|E\\.\\s?M\\.|ESCOLA MUNICIPAL)\\s+"+NOME+")","i"))
+       || t.match(/\b(EE\s+[A-ZÀ-Ú][A-ZÀ-Ú .'-]{3,60})/);
+    if(!m) return '';
+    return m[1].replace(/\s+(LOCALIDADE|ZONA|MUNIC[IÍ]PIO|SRE|C[OÓ]D|CNPJ|ENDERE).*$/i,'').replace(/[\s.,;|\-]+$/,'').trim().toUpperCase();
+  }
+  function nums(s){ return (s.match(/\d+/g)||[]).map(Number); }
+  function semDatas(l){ return l.replace(/\b\d{1,2}\s*[\/.-]\s*\d{1,2}\s*[\/.-]\s*\d{2,4}\b/g,' '); }
+  function extrair(ls){
+    var pares=[];
+    // 1) modelo da SRE: linhas "Presença / Dias 31 28 ... 365", na ordem dos anos do período da certidão
+    var tot=[]; ls.forEach(function(l){ if(!/presen[cç]a/i.test(semAc(l).toLowerCase()) && !/PRESENCA/.test(semAc(l))) return; var n=nums(semDatas(l)); if(n.length>=2){ var t=n[n.length-1]; if(t>=28&&t<=366) tot.push(t); } });
+    if(tot.length){
+      var per=ls.join(' ').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s*(?:a|à|até)\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/i), anos=[];
+      if(per){ for(var a=+per[3]; a<=+per[6]; a++) anos.push(a); }
+      if(anos.length<tot.length){ ls.forEach(function(l){ var y=semDatas(l).match(/\b(19[5-9]\d|20[0-4]\d)\b/); if(y&&anos.indexOf(+y[1])<0) anos.push(+y[1]); }); anos.sort(); }
+      tot.forEach(function(t,i){ if(anos[i]) pares.push({ano:anos[i],dias:t}); });
+      if(pares.length) return pares;
+    }
+    // 2) certidões com a frase "no período de dd/mm/aaaa a dd/mm/aaaa ... (com|total de) N dias": divide pelos anos do período
+    var J=ls.join(' '), pm=J.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s*(?:a|à|até)\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/i);
+    var tm=J.match(/total de\s*(\d{2,5})\s*dias/i)||J.match(/com\s*(\d{2,5})\s*dias de efetivo/i);
+    var sre=/certid[aã]o de contagem/i.test(J)||/presen[cç]a/i.test(J);
+    if(pm&&tm&&sre){
+      var d0=Date.UTC(+pm[3],+pm[2]-1,+pm[1]), d1=Date.UTC(+pm[6],+pm[5]-1,+pm[4]), totalDias=+tm[1], cal=[], soma=0;
+      for(var y=+pm[3]; y<=+pm[6]; y++){ var a0=Math.max(d0,Date.UTC(y,0,1)), a1=Math.min(d1,Date.UTC(y,11,31)), n=Math.round((a1-a0)/864e5)+1; if(n>0){ cal.push({ano:y,dias:n}); soma+=n; } }
+      if(cal.length && totalDias<=soma){
+        var falta=soma-totalDias, est=falta>0, resto=totalDias;
+        cal.forEach(function(c,i){ var d=(i===cal.length-1)?resto:Math.round(c.dias*totalDias/soma); resto-=d; pares.push({ano:c.ano,dias:d,est:est}); });
+        return pares;
+      }
+    }
+    // 3) certidões em tabela "ANO ... DIAS"
+    var vistos={};
+    ls.forEach(function(l){
+      var s=semDatas(l), y=s.match(/\b(19[5-9]\d|20[0-4]\d)\b/); if(!y) return;
+      var n=nums(s.replace(y[0],' ')).filter(function(v){return v<=366;}); if(!n.length) return;
+      var ano=+y[1], dias=n[n.length-1]; if(dias<10) return;
+      if(!vistos[ano]){ vistos[ano]=1; pares.push({ano:ano,dias:dias}); }
+    });
+    return pares;
+  }
+
+  /* ---------- tela ---------- */
+  function montar(){
+    var L=linhas()||[], tb=document.querySelector('#sTab tbody');
+    document.getElementById('sN').textContent=L.length;
+    tb.innerHTML=L.length?'':'<tr><td colspan="5" class="hint">'+(chave()?'Nenhuma certidão ainda. Envie as fotos ou PDF acima.':'Escolha o servidor primeiro.')+'</td></tr>';
+    L.slice().sort(function(a,b){return (a.ano||0)-(b.ano||0)||String(a.escola).localeCompare(b.escola);}).forEach(function(r){
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td><input data-k="escola" value="'+esc(r.escola||'')+'"></td><td><input data-k="ano" type="number" min="1950" max="2049" style="width:90px" value="'+esc(r.ano||'')+'"></td>'+
+        '<td><input data-k="dias" type="number" min="0" max="366" style="width:100px" value="'+esc(r.dias==null?'':r.dias)+'"'+((+r.dias>366)?' style="background:#fde2e2"':'')+'></td><td class="hint">'+esc(r.arq||'digitado')+'</td><td><button class="x" title="Apagar">✕</button></td>';
+      tr.querySelectorAll('input').forEach(function(i){ i.onchange=function(){ var k=i.dataset.k; r[k]=(k==='escola')?i.value.toUpperCase().trim():(i.value===''?null:+i.value); salvar(); resultado(); }; });
+      tr.querySelector('.x').onclick=function(){ var A=linhas(); A.splice(A.indexOf(r),1); salvar(); montar(); };
+      tb.appendChild(tr);
+    });
+    resultado();
+  }
+  function calcular(){
+    var L=(linhas()||[]).filter(function(r){return r.ano&&r.dias!=null&&r.dias!=='';}), porAno={};
+    L.forEach(function(r){ (porAno[r.ano]=porAno[r.ano]||[]).push(r); });
+    var anos=Object.keys(porAno).map(Number).sort(function(a,b){return a-b;}), lin=[], total=0;
+    anos.forEach(function(a){ var g=porAno[a].slice().sort(function(x,y){return y.dias-x.dias;}), max=g[0], lim=(a%4===0&&(a%100!==0||a%400===0))?366:365, d=Math.min(+max.dias,lim);
+      total+=d; lin.push({ano:a, todos:g, usado:max, dias:d, paralelo:g.length>1, cortado:+max.dias>lim}); });
+    var A=Math.floor(total/365), r=total%365, M=Math.floor(r/30), D=r%30;
+    return {lin:lin,total:total,A:A,M:M,D:D};
+  }
+  function resultado(){
+    var R=calcular(), box=document.getElementById('sRes'), nome=chave();
+    if(!R.lin.length){ box.innerHTML='<p class="hint">O total aparece aqui depois que houver anos e dias na tabela acima.</p>'; return; }
+    var h='<div class="soma-doc"><h3 style="margin:0 0 2px">TEMPO DE SERVIÇO – SOMA DAS CERTIDÕES</h3><p style="margin:0 0 10px">Servidor: <b>'+esc(nome)+'</b></p>'+
+      '<table class="soma-t"><thead><tr><th>Ano</th><th>Certidões (escola: dias)</th><th>Dias considerados</th><th>Escola considerada</th></tr></thead><tbody>';
+    R.lin.forEach(function(l){ h+='<tr'+(l.paralelo?' class="par"':'')+'><td>'+l.ano+'</td><td>'+l.todos.map(function(r){return esc(r.escola||'(sem escola)')+': '+r.dias;}).join('<br>')+
+      (l.paralelo?'<br><i>tempo paralelo: conta só o maior</i>':'')+(l.cortado?'<br><i>limitado a '+l.dias+' dias no ano</i>':'')+'</td><td><b>'+l.dias+'</b></td><td>'+esc(l.usado.escola||'')+'</td></tr>'; });
+    h+='</tbody><tfoot><tr><td colspan="2">TOTAL</td><td><b>'+R.total+' dias</b></td><td><b>'+R.A+' ano(s), '+R.M+' mês(es) e '+R.D+' dia(s)</b></td></tr></tfoot></table>'+
+      '<p class="hint" style="margin-top:8px">Conversão: 365 dias = 1 ano; 30 dias = 1 mês. Em anos com tempo em mais de uma escola, foi considerado apenas o maior número de dias.</p></div>';
+    box.innerHTML=h;
+  }
+  function processar(files){
+    if(!chave()){ toast('Escolha o servidor primeiro'); document.getElementById('sServ').focus(); return; }
+    var lista=[].slice.call(files), i=0, achados=0;
+    function prox(){
+      if(i>=lista.length){ st(achados?'✅ Pronto: '+achados+' ano(s) lido(s). Confira a tabela.':'⚠️ Não consegui achar anos e dias nesses arquivos. Digite na tabela com "+ Adicionar linha".'); montar(); return; }
+      var f=lista[i++]; st('📄 Abrindo '+esc(f.name)+'…');
+      ler(f).then(function(ls){ window._somaTempo.ultimas=ls; var esc1=acharEscola(ls), p=extrair(ls), L=linhas();
+        var nomeArq=f.name+(p.some(function(x){return x.est;})?' (dias por ano estimados: confira)':'');
+        p.forEach(function(x){ var ja=L.find(function(r){return r.ano===x.ano&&r.escola===esc1;}); if(ja){ ja.dias=x.dias; ja.arq=nomeArq; } else L.push({id:uid('t'),escola:esc1,ano:x.ano,dias:x.dias,arq:nomeArq}); });
+        achados+=p.length; salvar(); montar(); prox();
+      }).catch(function(e){ console.error(e); st('⚠️ Não consegui ler '+esc(f.name)+'.'); prox(); });
+    }
+    prox();
+  }
+  function xls(){
+    var R=calcular(); if(!R.lin.length){ toast('Nada para exportar'); return; }
+    var a1=[['Servidor',chave()],[],['Escola','Ano','Dias trabalhados','Arquivo']].concat((linhas()||[]).slice().sort(function(a,b){return a.ano-b.ano;}).map(function(r){return [r.escola,r.ano,r.dias,r.arq||'digitado'];}));
+    var a2=[['Servidor',chave()],[],['Ano','Dias considerados','Escola considerada','Tempo paralelo','Todas as certidões do ano']];
+    R.lin.forEach(function(l){ a2.push([l.ano,l.dias,l.usado.escola,l.paralelo?'SIM (contado só o maior)':'',l.todos.map(function(r){return r.escola+': '+r.dias;}).join(' | ')]); });
+    a2.push([],['TOTAL (dias)',R.total],['TOTAL',R.A+' ano(s), '+R.M+' mês(es) e '+R.D+' dia(s)']);
+    var wb=XLSX.utils.book_new(), s2=XLSX.utils.aoa_to_sheet(a2), s1=XLSX.utils.aoa_to_sheet(a1);
+    s2['!cols']=[{wch:14},{wch:18},{wch:38},{wch:24},{wch:60}]; s1['!cols']=[{wch:40},{wch:8},{wch:16},{wch:30}];
+    XLSX.utils.book_append_sheet(wb,s2,'Tempo total'); XLSX.utils.book_append_sheet(wb,s1,'Certidões lidas');
+    XLSX.writeFile(wb,'Tempo total - '+chave().split(' — ')[0].replace(/[^\wÀ-ÿ ]+/g,'').trim()+'.xlsx');
+  }
+  document.addEventListener('DOMContentLoaded', ligar); if(document.readyState!=='loading') ligar();
+  function ligar(){
+    if(ligar.ok||!document.getElementById('sDrop')) return; ligar.ok=1;
+    var drop=document.getElementById('sDrop'), inp=document.getElementById('sArq');
+    drop.onclick=function(){ inp.click(); };
+    inp.onchange=function(){ processar(inp.files); inp.value=''; };
+    ['dragenter','dragover'].forEach(function(t){ drop.addEventListener(t,function(e){ e.preventDefault(); drop.classList.add('on'); }); });
+    ['dragleave','drop'].forEach(function(t){ drop.addEventListener(t,function(e){ e.preventDefault(); drop.classList.remove('on'); }); });
+    drop.addEventListener('drop',function(e){ processar(e.dataTransfer.files); });
+    document.getElementById('sServ').addEventListener('change',function(){ montar(); });
+    document.getElementById('sAdd').onclick=function(){ var L=linhas(); if(!L){ toast('Escolha o servidor primeiro'); return; } L.push({id:uid('t'),escola:'',ano:null,dias:null}); salvar(); montar(); var ins=document.querySelectorAll('#sTab tbody input[data-k=escola]'); };
+    document.getElementById('sLimpar').onclick=function(){ var k=chave(); if(!k||!confirm('Apagar todas as certidões lidas de '+k+'?')) return; base()[k]=[]; salvar(); montar(); };
+    document.getElementById('sPrint').onclick=function(){ window.print(); };
+    document.getElementById('sXls').onclick=xls;
+    document.querySelector('nav.tabs button[data-tab=tabSoma]').addEventListener('click',function(){ montar(); });
+  }
+  window._somaTempo={extrair:extrair,acharEscola:acharEscola,calcular:calcular,montar:montar};
+})();
 </script>
 </body>
 </html>
